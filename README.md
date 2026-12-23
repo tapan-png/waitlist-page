@@ -12,9 +12,10 @@ The main address (`/`) sends people to `/henry/`, so older links still work. Cha
 ## Before launch
 
 - **Connect the forms.** Sign-ups are not saved until `ENDPOINT`, near the top of the main script in each page, is set to a sign-up URL. Each page sends a JSON POST:
-  - HENRY: `{ "page": "henry", "phone": "+919876543210", "stage": "Strategist" }`, then `{ "page": "henry", "phone": "...", "messiest": "Too many apps" }` if they answer the follow-up
-  - HNI: `{ "page": "hni", "name": "...", "phone": "...", "status": "About ₹70 L from accreditation" }`, then `{ "page": "hni", "phone": "...", "call": "Weekday evenings" }`
-  - `stage` and `status` are `null` if the person chose not to share them
+  - HENRY: `{ "page": "henry", "name": "...", "phone": "+919876543210", "networth": "₹1 Cr to ₹8 Cr" }`, then `{ "page": "henry", "phone": "...", "messiest": "Too many apps" }` if they answer the follow-up
+  - HNI: `{ "page": "hni", "name": "...", "phone": "...", "networth": "₹5 Cr to ₹7.5 Cr", "status": "About ₹70 L from accreditation" }`, then `{ "page": "hni", "phone": "...", "call": "Weekday evenings" }`
+  - Mobile number, name and net worth range are all required. Nothing is sent until all three are given
+  - `status` is `null` if the person did not use the sliders or chose not to share the result
   - The URL must allow requests from the page's domain (CORS)
 - Add the registration numbers and a privacy policy link to both footers.
 - Get compliance sign-off, especially on private markets, accreditation and "How is Billions paid?".

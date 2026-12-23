@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1326">
 <title>Billions waitlist</title>
 <meta name="description" content="Billions puts your investments in one app, then shows you what your money can do next. Join the waitlist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +14,7 @@
 /* One fixed palette in both themes: midnight, sapphire, porcelain, platinum, with chartreuse only as the highlight. */
 :root{color-scheme:light;--blue:#1b3a7a;--navy:#0b1326;--sky:#e4e8ef;--pale:#eef0f4;--porcelain:#f5f4f1;--plat:#c5cedd;--glow:#7fa3e0;--lime:#ccff00;--soft:#565f73;--ease:cubic-bezier(.2,.8,.2,1);--pad:max(5vw,20px)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
+html{background:var(--navy)}
 body{margin:0;background:var(--porcelain);color:var(--navy);font:400 18px/1.5 'Instrument Sans',Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p{margin:0}
 h1,h2{font-weight:500;letter-spacing:-.034em;line-height:1.03;text-wrap:balance}
@@ -46,7 +48,7 @@ button{cursor:pointer}
 <!-- ================= The story: hero, pile-up, the turn, the app ================= -->
 <style>
 #story{position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--navy);color:#fff;transition:background-color .9s ease,color .5s ease}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--navy);color:#fff;transition:background-color .9s ease,color .5s ease}
 #stage::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .9s;background:radial-gradient(80% 75% at 82% 0,rgba(96,136,214,.3),transparent 70%)}
 #stage[data-b="0"]::before,#stage[data-b="4"]::before,#stage[data-b="5"]::before{opacity:1}
 #pile{position:absolute;inset:0;z-index:2;pointer-events:none}
@@ -356,7 +358,7 @@ details p{padding:0 44px 24px 0;font-size:17px;max-width:40em}
     <details><summary>What can I do on day one?</summary><p>Track your funds, stocks, NPS and bank accounts, and invest in US stocks, PMS and private markets if you’re eligible. Mutual funds, SIFs, Indian stocks and stock baskets come after launch.</p></details>
     <details><summary>Who can invest in startups and private funds?</summary><p>Accredited investors, under SEBI’s rules. It depends on your income, your net worth or both. If you’re close, the app will tell you what’s missing.</p></details>
     <details><summary>I was with Infinyte. Do I start over?</summary><p>No. Infinyte is now Billions. Use the same phone number, set a new PIN and carry on.</p></details>
-    <details><summary>Why do you ask for my net worth?</summary><p>You don’t have to share it. If you do, we use the range, never an exact number, to decide what to show you first.</p></details>
+    <details><summary>Why do you ask for my net worth?</summary><p>So we know what to show you first and who should speak to you. A rough range is enough. We never ask for the exact number here.</p></details>
   </div>
 </div></section>
 
@@ -365,8 +367,6 @@ details p{padding:0 44px 24px 0;font-size:17px;max-width:40em}
 #join{background:var(--blue);color:#fff}
 #join .g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px;align-items:end}
 #join h2{font-size:clamp(46px,8vw,124px)}
-#as{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin-bottom:12px;font-size:16px;min-height:44px}
-#as b{font-weight:600}#as button{border:0;background:none;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px}
 #join .done{box-shadow:0 30px 70px rgba(10,26,57,.35)}
 footer{background:var(--navy);color:#c3d0ea;padding:clamp(48px,6vw,88px) var(--pad) 40px;font-size:14px;line-height:1.55;overflow:hidden}
 footer .wm{font:800 clamp(40px,15.3vw,226px)/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;color:#fff;display:block;margin:0 0 clamp(32px,4vw,56px) -.05em}
@@ -376,7 +376,6 @@ footer .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 60
 <section class="band" id="join"><div class="wrap g">
   <h2>It only gets messier from here.</h2>
   <div>
-    <div id="as"><span>Joining as a <b id="asname">Strategist</b>, <span id="asrange">₹1 Cr to ₹8 Cr</span></span><button type="button" id="ashide" aria-pressed="false">Don’t share this</button></div>
     <div class="slot" data-form="join">
       <form class="form" novalidate>
         <label class="sr" for="cc-join">Country code</label>
@@ -390,6 +389,43 @@ footer .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 60
   </div>
 </div></section>
 </main>
+
+<!-- ================= Second step: name and net worth. Nobody joins without both. ================= -->
+<style>
+#sheet{border:0;padding:0;background:var(--porcelain);color:var(--navy);width:min(480px,100vw);max-width:100vw;border-radius:6px;box-shadow:0 40px 100px rgba(5,10,25,.5);overscroll-behavior:contain}
+#sheet::backdrop{background:rgba(5,9,20,.66)}
+#sheet form{padding:28px 28px 26px}
+#sheet h2{font-size:32px;padding-right:44px}
+#sheet .to{margin-top:8px;font-size:16px;color:var(--soft)}
+#sheet .to button{border:0;background:none;padding:0 4px;min-height:44px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+#sheet .fl{display:block;font-size:16px;font-weight:500;margin:14px 0 8px}
+#sheet input[type=text]{width:100%;min-height:52px;border:1px solid rgba(11,19,38,.3);border-radius:6px;background:#fff;padding:0 14px;font-size:17px}
+#sheet fieldset{border:0;margin:18px 0 0;padding:0}#sheet legend{padding:0;margin-top:0}
+@media(max-width:600px){#hero:has(.done) .lead{display:none}#hero .done{margin-top:20px}}
+.nws{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nws label{position:relative;cursor:pointer}
+.nws input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.nws span{display:flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid rgba(11,19,38,.22);border-radius:6px;background:#fff;font-size:16px;white-space:nowrap}
+.nws input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.nws input:focus-visible+span{outline:2px solid var(--glow);outline-offset:2px}
+#sheet .why{font-size:14px;line-height:1.45;color:var(--soft);margin-top:12px}
+#sheet .bad{min-height:22px;margin-top:10px;font-size:15px;font-weight:500;color:#a3261c}
+#sheet .btn{width:100%;min-height:54px;margin-top:6px}
+#sheet .x{position:absolute;right:14px;top:18px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+@media(max-width:600px){#sheet{width:100vw;margin:auto 0 var(--kb,0px);max-height:calc(100dvh - var(--kb,0px));border-radius:0;overflow:auto}#sheet form{padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}#sheet h2{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){#sheet[open]{animation:up .5s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+</style>
+<dialog id="sheet" aria-labelledby="sheet-t"><form novalidate>
+  <button type="button" class="x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  <h2 id="sheet-t">Two quick things</h2>
+  <p class="to"><span id="sheet-no"></span><button type="button" id="sheet-edit">Change</button></p>
+  <label class="fl" for="sheet-name">Your name</label>
+  <input type="text" id="sheet-name" autocomplete="name">
+  <fieldset><legend class="fl">Net worth, roughly</legend><div class="nws"><label><input type="radio" name="worth-range" id="nw-0" value="Under ₹10 L"><span>Under ₹10 L</span></label><label><input type="radio" name="worth-range" id="nw-1" value="₹10 L to ₹1 Cr"><span>₹10 L to ₹1 Cr</span></label><label><input type="radio" name="worth-range" id="nw-2" value="₹1 Cr to ₹8 Cr"><span>₹1 Cr to ₹8 Cr</span></label><label><input type="radio" name="worth-range" id="nw-3" value="₹8 Cr to ₹20 Cr"><span>₹8 Cr to ₹20 Cr</span></label><label><input type="radio" name="worth-range" id="nw-4" value="Over ₹20 Cr"><span>Over ₹20 Cr</span></label></div></fieldset>
+  <p class="why">A rough range is fine. It decides what we show you first.</p>
+  <p class="bad" role="alert"></p>
+  <button class="btn" type="submit">Join the waitlist</button>
+</form></dialog>
 
 <footer><div class="wrap"><span class="wm">BILLIONS</span>
   <div class="c">
@@ -446,10 +482,10 @@ const els = ITEMS.map(([, k, tone, t, sm, , icon]) => { const d = document.creat
 const LEN = [.8,.9,.85,.9,.9,.95,1.3,.95,.95,.95], AT = []; let sum = 0; for (const l of LEN) { AT.push(sum); sum += l; }
 const BG = ['#0b1326','#f5f4f1','#e1e5ec','#b4c0d5','#1b3a7a','#0b1326','#f5f4f1','#f5f4f1','#f5f4f1','#f5f4f1'], INK = ['#fff','#0b1326','#0b1326','#0b1326','#fff','#fff','#0b1326','#0b1326','#0b1326','#0b1326'];
 const WORTH = [0,1e5,1e6,1e7,8e7,2e8];
-let W = 0, H = 0, beat = -1, eng, walls = [], live = new Map(), queue = [], frozen = false, size = [], lastSpawn = 0, on = true, target = null, grab = null;
+let W = 0, H = 0, V = 0, floor = 0, beat = -1, eng, walls = [], live = new Map(), queue = [], frozen = false, size = [], lastSpawn = 0, on = true, target = null, grab = null;
 
 function measure(){
-  W = stage.clientWidth; H = stage.clientHeight;
+  W = stage.clientWidth; H = stage.clientHeight; V = Math.min(H, innerHeight); // the stage always fills the tallest screen; V is what shows while the browser bar is up
   story.style.height = (sum * H + H) + 'px';
   pile.style.setProperty('--fs', cl(Math.sqrt(W * H) / 62, 11.5, 19) + 'px');
   size = els.map(e => [e.offsetWidth, e.offsetHeight]);
@@ -463,13 +499,13 @@ function build(){
   if (!eng) { eng = M.Engine.create({ enableSleeping: true }); eng.gravity.y = 1.15; }
   M.Composite.remove(eng.world, walls);
   const o = { isStatic: true, friction: .8 }, B = M.Bodies.rectangle;
-  walls = [B(W / 2, H + 60, W * 3, 120, o), B(-60, H / 2 - H, 120, H * 5, o), B(W + 60, H / 2 - H, 120, H * 5, o)];
+  floor = V; walls = [B(W / 2, V + 60, W * 3, 120, o), B(-60, H / 2 - H, 120, H * 5, o), B(W + 60, H / 2 - H, 120, H * 5, o)];
   M.Composite.add(eng.world, walls);
 }
 const wants = (b) => ITEMS.map((_, i) => i).filter(i => b === 0 ? ITEMS[i][5] : ITEMS[i][0] <= b);
 function wake(){ live.forEach(o => M.Sleeping.set(o.body, false)); }
 function drop(i, settled){
-  const [w, h] = size[i], k = ITEMS[i][1], x = mix(w / 2 + 12, W - w / 2 - 12, Math.random()), y = settled ? H - 60 - Math.random() * H * .3 : -h - Math.random() * 60;
+  const [w, h] = size[i], k = ITEMS[i][1], x = mix(w / 2 + 12, W - w / 2 - 12, Math.random()), y = settled ? V - 60 - Math.random() * V * .3 : -h - Math.random() * 60;
   const body = k === 'coin' ? M.Bodies.circle(x, y, w / 2, {}) : M.Bodies.rectangle(x, y, w, h, { chamfer: { radius: Math.min(h / 2 - 1, 4) } });
   body.restitution = .04; body.friction = .5; body.frictionAir = .012;
   M.Body.setAngle(body, (Math.random() - .5) * .7); M.Body.setVelocity(body, { x: (Math.random() - .5) * 2, y: 6 });
@@ -486,6 +522,7 @@ function sync(b){
 }
 function kill(i){ M.Composite.remove(eng.world, live.get(i).body); live.delete(i); els[i].style.visibility = 'hidden'; }
 function step(){
+  if (Math.abs(floor - V) > .5) { floor += (V - floor) * .16; M.Body.setPosition(walls[0], { x: W / 2, y: floor + 60 }); wake(); }
   M.Engine.update(eng, 1000 / 60);
   live.forEach((o, i) => { const p = o.body.position; if (p.y > H + 220) kill(i); else if (p.y < -H * 2 || p.x < -200 || p.x > W + 200) M.Body.setPosition(o.body, { x: W / 2, y: -80 }); });
 }
@@ -611,40 +648,54 @@ function journey(){
   tiles.forEach((t, k) => { const s = AS[k][2], shut = s > i; t.className = shut ? 'shut' : s === i ? 'new' : ''; $('.st', t).textContent = shut ? ST[s].n : s === i && i ? 'New here' : '';
     if (was >= 0 && s > was && !shut && !RM.matches) { const dl = d++ * 70; t.animate([{ transform:'scale(.82) rotate(-3deg)' }, { transform:'scale(1.07) rotate(1deg)', offset:.55 }, { transform:'none' }], { duration:620, delay:dl, easing:'cubic-bezier(.2,.8,.2,1)', fill:'backwards' }); $('.lk', t).animate([{ opacity:1, transform:'none' }, { opacity:1, transform:'translateY(-6px) rotate(-18deg)', offset:.4 }, { opacity:0, transform:'translateY(34px) rotate(50deg)' }], { duration:560, delay:dl }); } });
   pick = AS.findIndex(a => a[2] === i); info();
-  $('#asname').textContent = S.n; $('#asrange').textContent = S.r.replace('Under', 'under').replace('Over', 'over'); $('#as').firstElementChild.firstChild.textContent = `Joining as ${S.a} `;
 }
-worth.addEventListener('input', journey);
-names.forEach(b => b.addEventListener('click', () => { const to = +b.dataset.i * 200 + 80, from = +worth.value; if (RM.matches) { worth.value = to; return journey(); } const t0 = performance.now(); (function go(n){ const e = ez(cl((n - t0) / 520)); worth.value = mix(from, to, e); journey(); if (e < 1) requestAnimationFrame(go); })(t0); }));
+let moved = false; const range = () => cur;
+worth.addEventListener('input', () => { moved = true; journey(); });
+names.forEach(b => b.addEventListener('click', () => { moved = true; const to = +b.dataset.i * 200 + 80, from = +worth.value; if (RM.matches) { worth.value = to; return journey(); } const t0 = performance.now(); (function go(n){ const e = ez(cl((n - t0) / 520)); worth.value = mix(from, to, e); journey(); if (e < 1) requestAnimationFrame(go); })(t0); }));
 tiles.forEach((t, k) => t.addEventListener('click', () => { pick = k; info(); }));
 
 /* ================= Waitlist ================= */
-let share = true;
-$('#ashide').addEventListener('click', (e) => { share = !share; e.target.setAttribute('aria-pressed', !share); e.target.textContent = share ? 'Don’t share this' : 'Share my stage'; $('#as').firstElementChild.style.textDecoration = share ? '' : 'line-through'; });
 async function send(data){ if (!ENDPOINT) return; const r = await fetch(ENDPOINT, { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ page:'henry', ...data }) }); if (!r.ok) throw new Error(r.status); }
 const ASK = ['Too many apps','Not sure what overlaps','Choosing PMS or funds','Tax and paperwork','Nobody to ask'];
-function thanks(cc, no){
+function thanks(name, cc, no){
   $$('.slot').forEach(s => {
-    s.innerHTML = `<div class="done" role="status"><h3>You’re on the list.</h3><p>We’ll message <b class="no"></b> when it’s your turn. What’s the messiest part of your money today?</p><div class="chips">${ASK.map(a => `<button type="button" aria-pressed="false">${a}</button>`).join('')}</div>${ENDPOINT ? '' : '<small>Preview: this form isn’t connected yet, so nothing was saved.</small>'}</div>`;
-    $('.no', s).textContent = `${cc} ${no.slice(0, 2)}${'•'.repeat(Math.max(0, no.length - 5))}${no.slice(-3)}`;
+    s.innerHTML = `<div class="done" role="status"><h3>You’re on the list, <span class="who"></span>.</h3><p>We’ll message <b class="no"></b> when it’s your turn. What’s the messiest part of your money today?</p><div class="chips">${ASK.map(a => `<button type="button" aria-pressed="false">${a}</button>`).join('')}</div>${ENDPOINT ? '' : '<small>Preview: this form isn’t connected yet, so nothing was saved.</small>'}</div>`;
+    $('.who', s).textContent = name.split(/\s+/)[0]; $('.no', s).textContent = `${cc} ${no.slice(0, 2)}${'•'.repeat(Math.max(0, no.length - 5))}${no.slice(-3)}`;
     s.addEventListener('click', (e) => { const b = e.target.closest('.chips button'); if (!b) return; $$('.chips button').forEach(x => x.setAttribute('aria-pressed', x.textContent === b.textContent)); send({ phone: cc + no, messiest: b.textContent }).catch(() => {}); });
     if (!RM.matches) s.firstElementChild.animate([{ transform:'translateY(18px) rotate(-1.5deg) scale(.96)', opacity:0 }, { transform:'none', opacity:1 }], { duration:600, easing:'cubic-bezier(.2,.8,.2,1)' });
   });
-  $('#as').style.display = 'none';
 }
-$$('.slot form').forEach(f => f.addEventListener('submit', async (e) => {
+/* ================= Joining takes two steps: mobile number, then name and net worth ================= */
+const sheet = $('#sheet'), sName = $('#sheet-name'), sBad = $('.bad', sheet), nws = $$('.nws input'); let who = null;
+$$('.slot form').forEach(f => f.addEventListener('submit', (e) => {
   e.preventDefault(); const cc = $('select', f).value, inp = $('input', f), no = inp.value.replace(/\D/g, ''), msg = f.nextElementSibling, ok = cc === '+91' ? /^[6-9]\d{9}$/.test(no) : no.length >= 7 && no.length <= 12;
-  if (!ok) { msg.textContent = cc === '+91' ? 'That needs to be a 10-digit Indian mobile number.' : 'Check that number, it looks too short or too long.'; inp.setAttribute('aria-invalid', 'true'); inp.focus(); if (!RM.matches) f.animate([{ transform:'none' }, { transform:'translateX(-8px)' }, { transform:'translateX(7px)' }, { transform:'none' }], { duration:260 }); return; }
-  const b = $('button', f); b.disabled = true;
-  try { await send({ phone: cc + no, stage: share && f.closest('#join') ? ST[cur].n : null }); if (f.closest('#hero') && M && !frozen && !RM.matches) { wake(); live.forEach(o => M.Body.setVelocity(o.body, { x: (Math.random() - .5) * 6, y: -7 - Math.random() * 5 })); } thanks(cc, no); }
-  catch { b.disabled = false; msg.textContent = 'That didn’t go through. Try again in a moment.'; }
+  if (!ok) { msg.textContent = cc === '+91' ? 'That needs to be a 10-digit Indian mobile number.' : 'Check that number, it looks too short or too long.'; inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
+  inp.removeAttribute('aria-invalid'); who = { cc, no, inp }; $('#sheet-no').textContent = `${cc} ${no}`; sBad.textContent = '';
+  if (moved && !nws.some(x => x.checked)) nws[range()].checked = true;
+  inp.blur(); sheet.showModal(); if (matchMedia('(pointer:fine)').matches) sName.focus();
 }));
+$('.x', sheet).addEventListener('click', () => sheet.close());
+$('#sheet-edit').addEventListener('click', () => { sheet.close(); who.inp.focus(); });
+sheet.addEventListener('input', () => { sBad.textContent = ''; });
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+const kb = () => { const v = window.visualViewport; if (v) sheet.style.setProperty('--kb', Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)) + 'px'); };
+window.visualViewport?.addEventListener('resize', kb); window.visualViewport?.addEventListener('scroll', kb);
+$('form', sheet).addEventListener('submit', async (e) => {
+  e.preventDefault(); const name = sName.value.trim(), nw = nws.find(x => x.checked);
+  sName.toggleAttribute('aria-invalid', name.length < 2);
+  if (name.length < 2) { sBad.textContent = 'Add your name to continue.'; sName.focus(); return; }
+  if (!nw) { sBad.textContent = 'Pick the range closest to your net worth.'; nws[0].focus(); return; }
+  const b = $('[type=submit]', sheet); b.disabled = true; sBad.textContent = '';
+  try { await send({ name, phone: who.cc + who.no, networth: nw.value }); sheet.close(); thanks(name, who.cc, who.no); }
+  catch { sBad.textContent = 'That didn’t go through. Try again in a moment.'; } b.disabled = false;
+});
 
 /* ================= Start ================= */
 journey(); linked(); measure();
 if (M) { build(); new IntersectionObserver(([e]) => { on = e.isIntersecting; prev = performance.now(); }).observe(story); } else plain();
 requestAnimationFrame(frame);
 document.fonts?.ready.then(() => { const old = size; measure(); if (M) live.forEach((o, i) => { const [w, h] = size[i], [a, b] = old[i]; if (a && b) M.Body.scale(o.body, w / a, ITEMS[i][1] === 'coin' ? w / a : h / b); }); });
-let rz; addEventListener('resize', () => { const w0 = W, h0 = H; clearTimeout(rz); rz = setTimeout(() => { if (stage.clientWidth === w0 && Math.abs(stage.clientHeight - h0) < 2) return; measure(); linked(); if (!M) return; build(); if (stage.clientWidth !== w0) { [...live.keys()].forEach(kill); if (beat <= 5) { sync(beat); if (RM.matches) { settle(); paint(); } } } else wake(); }, 160); });
+let rz; addEventListener('resize', () => { V = Math.min(stage.clientHeight, innerHeight); const w0 = W, h0 = H; clearTimeout(rz); rz = setTimeout(() => { if (stage.clientWidth === w0 && Math.abs(stage.clientHeight - h0) < 2) return; measure(); linked(); if (!M) return; build(); if (stage.clientWidth !== w0) { [...live.keys()].forEach(kill); if (beat <= 5) { sync(beat); if (RM.matches) { settle(); paint(); } } } else wake(); }, 160); });
 }
 </script>
 </body>
