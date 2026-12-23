@@ -55,7 +55,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .copy{position:absolute;z-index:3;pointer-events:none}
 .copy form,.copy button,.copy a{pointer-events:auto}
 .fade{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s ease,transform .6s var(--ease),visibility 0s .35s}
-.fade.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease .15s,transform 1s var(--ease) .15s,visibility 0s}
+.fade.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease .1s,transform .9s var(--ease) .15s,visibility 0s}
 #hero{left:var(--pad);top:clamp(104px,20svh,220px);width:min(88vw,760px)}
 #hero h1{font-size:clamp(46px,min(7vw,12.5svh),108px);max-width:7.4em}
 #hero .lead{margin:clamp(18px,2.6svh,28px) 0 clamp(22px,3.6svh,36px);max-width:27em;color:#dfe5ef}
@@ -70,6 +70,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chips button{border:1px solid rgba(11,19,38,.25);background:none;border-radius:2px;min-height:44px;padding:0 14px;font-size:15px}
 .chips button[aria-pressed=true]{background:var(--navy);color:#fff}
+.done h3{outline:none}
 .done small{display:block;margin-top:14px;font-size:14px;color:var(--soft)}
 #hint{position:absolute;right:var(--pad);bottom:28px;z-index:3;font-size:16px;color:var(--plat)}
 @media(max-width:560px){.form .lg{display:none}.form .btn{padding:0 24px}.form input{font-size:16px}#hint{display:none}}
@@ -85,7 +86,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 #stage[data-b="4"] #tell,#stage[data-b="5"] #tell,#stage[data-b="6"] #tell{width:41vw}
 #stage[data-b="4"] #num,#stage[data-b="5"] #num{font-size:clamp(52px,min(8.4vw,17svh),140px)}
 #stage[data-b="6"] #tell{top:24svh}#stage[data-b="6"] .beats h2{font-size:clamp(32px,4.2vw,64px)}
-#src{left:var(--pad);bottom:calc(24px + 100lvh - 100dvh);font-size:13px;color:#a3afc6;max-width:min(70vw,44em)}
+#src{left:var(--pad);bottom:calc(24px + 100lvh - 100dvh);font-size:13px;color:#c5cedd;max-width:min(70vw,44em)}
 .tag{position:absolute;z-index:3;left:0;top:0;font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s}
 #hi{background:var(--porcelain);color:var(--navy);padding:11px 15px;border-radius:2px;font-size:15px}
 #hi small{display:block;font-size:13px;color:var(--soft)}
@@ -352,14 +353,14 @@ footer .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 60
 <style>
 #sheet{border:0;padding:0;background:var(--porcelain);color:var(--navy);width:min(480px,100vw);max-width:100vw;border-radius:2px;box-shadow:0 40px 100px rgba(5,10,25,.5);overscroll-behavior:contain}
 #sheet::backdrop{background:rgba(5,9,20,.66)}
-#sheet form{padding:28px 28px 26px}
+#sheet form,#last{padding:28px 28px 26px}
+#last h2{outline:none}#last .to{margin:10px 0 18px}#last .skip{border:0;background:none;padding:0;min-height:44px;margin-top:12px;font-size:16px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 #sheet h2{font-size:32px;padding-right:44px}
 #sheet .to{margin-top:8px;font-size:16px;color:var(--soft)}
 #sheet .to button{border:0;background:none;padding:0 4px;min-height:44px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 #sheet .fl{display:block;font-size:16px;font-weight:500;margin:14px 0 8px}
 #sheet input[type=text]{width:100%;min-height:52px;border:1px solid rgba(11,19,38,.3);border-radius:2px;background:#fff;padding:0 14px;font-size:17px}
 #sheet fieldset{border:0;margin:18px 0 0;padding:0}#sheet legend{padding:0;margin-top:0}
-@media(max-width:600px){#hero:has(.done) .lead{display:none}#hero .done{margin-top:20px}}
 .nws{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .nws label{position:relative;cursor:pointer}
 .nws input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -370,7 +371,7 @@ footer .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 60
 #sheet .bad{min-height:22px;margin-top:10px;font-size:15px;font-weight:500;color:#a3261c}
 #sheet .btn{width:100%;min-height:54px;margin-top:6px}
 #sheet .x{position:absolute;right:14px;top:18px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
-@media(max-width:600px){#sheet{width:100vw;margin:auto 0 var(--kb,0px);max-height:calc(100dvh - var(--kb,0px));border-radius:0;overflow:auto}#sheet form{padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}#sheet h2{font-size:28px}}
+@media(max-width:600px){#sheet{width:100vw;margin:auto 0 var(--kb,0px);max-height:calc(100dvh - var(--kb,0px));border-radius:0;overflow:auto}#sheet form,#last{padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px))}#sheet h2{font-size:28px}}
 @media(prefers-reduced-motion:no-preference){#sheet[open]{animation:up .5s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:0}}}
 </style>
 <dialog id="sheet" aria-labelledby="sheet-t"><form novalidate>
@@ -383,7 +384,9 @@ footer .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 60
   <p class="why">A rough range is fine. It tells us how close you are to accreditation and who should call.</p>
   <p class="bad" role="alert"></p>
   <button class="btn" type="submit">Request access</button>
-</form></dialog>
+</form>
+<div id="last" hidden><button type="button" class="x" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3 3 15"/></svg></button><h2 id="last-t" tabindex="-1">When suits you for a first call?</h2><p class="to">We have your request, <span id="last-n"></span>. Pick a time and we’ll plan around it.</p><div class="chips"></div><button type="button" class="skip">Skip</button></div>
+</dialog>
 
 <footer><div class="wrap"><span class="wm">BILLIONS</span>
   <div class="c">
@@ -448,8 +451,8 @@ function lay(b, i, T, t){
     if (sp && i === 0) { x = yx; y = yy; r = 7 + (m ? Math.sin(T * 2) * .8 : 0); a = 1; }
     else { if (wide) { x = L + 14 + u * (W - L - 8); y = v * H; } else { y = L + 12 + u * (H - L); x = v * W; }
       x += Math.sin(T * .35 + A[i] * 6.3) * 4; y += Math.cos(T * .3 + B[i] * 6.3) * 4; r = 1.1 + C[i] * 1.1; a = .22 + C[i] * .6; c = 0;
-      if (!wide) a *= cl((D - 44 - y) / 46); if (m) { const dx = x - yx, dy = y - yy, d = Math.hypot(dx, dy) || 1, Q = wide ? 78 : 46; if (d < Q) { const e = (Q + (d / Q) * 10) / d; x = yx + dx * e; y = yy + dy * e; a = .95; } } } }
-  else if (b === 6) { const f3 = cl(t * 3, 0, 2.999), k = f3 | 0, f = f3 - k, e = RM.matches ? 1 : ez(cl(f / .42)), P = busts[k], Q = busts[Math.max(0, k - 1)], sz = wide ? Math.min(W * .42, H * .72) : Math.min(W * .9, V * .42), X = wide ? W * .73 : W * .5, Y = wide ? H * .56 : V * .68, bump = k && !RM.matches ? Math.sin(Math.PI * cl(f / .42)) : 0, p = P[i], q = Q[(i * 7) % N];
+      if (!wide) a *= cl((D - 74 - y) / 46); if (m) { const dx = x - yx, dy = y - yy, d = Math.hypot(dx, dy) || 1, Q = wide ? 78 : 46; if (d < Q) { const e = (Q + (d / Q) * 10) / d; x = yx + dx * e; y = yy + dy * e; a = .95; } } } }
+  else if (b === 6) { const f3 = CALL(t), k = f3 | 0, f = f3 - k, e = RM.matches ? 1 : ez(cl(f / .34)), P = busts[k], Q = busts[Math.max(0, k - 1)], sz = wide ? Math.min(W * .42, H * .72) : Math.min(W * .9, V * .42), X = wide ? W * .73 : W * .5, Y = wide ? H * .56 : V * .68, bump = k && !RM.matches ? Math.sin(Math.PI * cl(f / .34)) : 0, p = P[i], q = Q[(i * 7) % N];
     x = X + mix(q[0], p[0], e) * sz + (A[i] - .5) * bump * sz * .7; y = Y + mix(q[1], p[1], e) * sz + (B[i] - .5) * bump * sz * .5; if (!k) { x = X + p[0] * sz; y = Y + p[1] * sz; }
     x += Math.sin(T * .8 + A[i] * 6.3) * 1.4; y += Math.cos(T * .7 + B[i] * 6.3) * 1.4; r = 1 + C[i] * .8; a = (.5 + C[i] * .5) * (1 - bump * .4); c = 0; }
   else { const an = i * 2.39996 + T * (.03 + A[i] * .03), R = (wide ? H * .52 : W * .62) * (.82 + B[i] * .5); x = ph.x + Math.cos(an) * R * 1.02; y = ph.y + Math.sin(an) * R * .82; r = .7 + C[i] * .9 + (sp ? 1.6 : 0); a = (sp ? .7 : .1 + C[i] * .32) * (wide ? cl((x - W * .46) / (W * .1)) : cl((y - H * .36) / (H * .08))); }
@@ -457,7 +460,7 @@ function lay(b, i, T, t){
 }
 function draw(b, t, T){
   cx.clearRect(0, 0, W, H);
-  const run = b === 0 ? 1 : RM.matches ? 1 : cl(t / (b === 7 ? .8 : b === 6 ? .17 : .62));
+  const run = b === 0 ? 1 : RM.matches ? 1 : cl(t * LEN[b] / RUN[b]);
   for (let i = 0; i < N; i++) {
     const s = ez(cl(run * 1.4 - A[i] * .4)); lay(b, i, T, t); let [x, y, r, a, c] = o;
     if (s < 1) { lay(b - 1, i, T, 1); x = mix(o[0], x, s); y = mix(o[1], y, s); r = mix(o[2], r, s); a = mix(o[3], a, s); c = mix(o[4], c, s); }
@@ -470,11 +473,13 @@ function draw(b, t, T){
   if (show > 0) { const L = lineAt(b === 4 ? 0 : ez(cl(run * 1.15))), v = ez(cl(show)); cx.globalAlpha = .85 * (b === 6 ? show : 1); cx.fillStyle = '#f5f4f1'; if (wide) cx.fillRect(L, H * .5 * (1 - v), 1, H * v); else cx.fillRect(W * .5 * (1 - v), L, W * v, 1); }
   cx.globalAlpha = 1;
   const you = $('#you'), [yx, yy] = YOU(); you.style.opacity = (b === 4 && run > .9) || (b === 5) ? 1 : 0; you.style.transform = `translate(${yx - 13}px,${yy + 16}px)`;
-  const hi = $('#hi'), f3 = cl(t * 3, 0, 2.999); hi.style.opacity = b === 6 && (f3 % 1) > .5 && (f3 % 1) < .97 ? 1 : 0; if (b === 6) { $('#hidate').textContent = ['March 2024','January 2025','August 2026'][f3 | 0]; hi.style.transform = wide ? `translate(${W * .73 - 60}px,${H * .56 + Math.min(W * .42, H * .72) * .5 - 20}px)` : `translate(${W * .5 - hi.offsetWidth / 2}px,${V * .68 + Math.min(W * .9, V * .42) * .5 - 40}px)`; }
+  const hi = $('#hi'), f3 = CALL(t); hi.style.opacity = b === 6 && (f3 % 1) > .3 && (f3 % 1) < .985 ? 1 : 0; if (b === 6) { $('#hidate').textContent = ['March 2024','January 2025','August 2026'][f3 | 0]; hi.style.transform = wide ? `translate(${W * .73 - 60}px,${H * .56 + Math.min(W * .42, H * .72) * .5 - 20}px)` : `translate(${W * .5 - hi.offsetWidth / 2}px,${V * .68 + Math.min(W * .9, V * .42) * .5 - 40}px)`; }
 }
 
 /* ================= Scroll → beat ================= */
-const LEN = [.8,1.15,1,1,1.15,1.15,1.9,1.2,1,1], AT = []; let sum = 0; for (const l of LEN) { AT.push(sum); sum += l; }
+// Screens of scroll per state. The motion takes a fixed share (RUN); the rest is stillness to read in.
+const CALL = (t) => { const d = t * 3; return d < 1.2 ? d / 1.2 : Math.min(2.999, 1 + (d - 1.2) / .9); }; // three callers, the first held a little longer because the copy is read there
+const RUN = [1,.6,.55,.55,.65,.65,.3,.8,1,1], LEN = [.8,1.5,1.5,1.5,1.65,1.65,3,1.7,1.55,1.55], AT = []; let sum = 0; for (const l of LEN) { AT.push(sum); sum += l; }
 const inr = (n) => Math.round(n).toLocaleString('en-IN'), num = $('#num'), lab = $('#lab');
 const LAB = ['','active companies','of them listed','of companies are private','in net worth, the usual way across','in securities, since 5 November 2026',''];
 const SRC = ['','Ministry of Corporate Affairs, 30 November 2026.','Listed on BSE or NSE, about 5,900 in August 2026.','Share of active companies that are not listed on BSE or NSE.','SEBI’s rules for individuals. ₹3.75 crore of it must be in financial assets.','SEBI circular, 5 November 2026. An agency or fund manager still has to confirm it.','Hubbis, from eighteen ultra-wealthy clients at its 2026 India forum.'];
@@ -485,10 +490,10 @@ function setBeat(b){
   const off = b < 1 || b > 5; num.classList.toggle('off', off); lab.classList.toggle('off', off); if (LAB[b]) lab.textContent = LAB[b]; if (SRC[b]) $('#src').textContent = SRC[b];
 }
 function figures(b, t){
-  const e = RM.matches ? 1 : ez(cl(t / .6)); let s = num.textContent;
+  const e = RM.matches ? 1 : ez(cl(t * LEN[b] / RUN[b])); let s = num.textContent;
   if (b === 1) s = inr(2223344 * e); if (b === 2) s = e < 1 ? inr(Math.exp(mix(Math.log(2223344), Math.log(5900), e))) : '5,900'; if (b === 3) s = (99.7 * e).toFixed(1) + '%'; if (b === 4) s = '₹7.5 crore'; if (b === 5) s = '₹' + (+(mix(7.5, 5, e)).toFixed(1)) + ' crore';
   if (s !== num.textContent) num.textContent = s;
-  $('#phone').style.transform = `translateY(${b < 7 ? 140 : b > 7 ? 0 : (1 - (RM.matches ? 1 : ez(cl(t / .55)))) * 140}vh)`;
+  $('#phone').style.transform = `translateY(${b < 7 ? 140 : b > 7 ? 0 : (1 - (RM.matches ? 1 : ez(cl(t * LEN[b] / .6)))) * 140}vh)`;
 }
 function frame(now){
   requestAnimationFrame(frame); if (!on) return;
@@ -534,11 +539,11 @@ $('#carryx').addEventListener('click', (e) => { share = !share; e.target.setAttr
 /* ================= Request access ================= */
 async function send(d){ if (!ENDPOINT) return; const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page: 'hni', ...d }) }); if (!r.ok) throw new Error(r.status); }
 const WHEN = ['Weekday mornings','Weekday evenings','Weekends','Message me first'];
-function thanks(name, cc, no){
+const SAID = { 'Weekday mornings':' on a weekday morning.', 'Weekday evenings':' on a weekday evening.', 'Weekends':' over a weekend.', 'Message me first':', and will message before calling.' };
+function thanks(name, cc, no, said){
   $$('.slot').forEach(s => {
-    s.innerHTML = `<div class="done" role="status"><h3>Thank you, <span class="w"></span>.</h3><p>Someone from Billions will reach you on <span class="no"></span>. When suits you for a first call?</p><div class="chips">${WHEN.map(a => `<button type="button" aria-pressed="false">${a}</button>`).join('')}</div>${ENDPOINT ? '' : '<small>Preview: this form isn’t connected yet, so nothing was saved.</small>'}</div>`;
-    $('.w', s).textContent = name.split(/\s+/)[0]; $('.no', s).textContent = `${cc} ${no.slice(0, 2)}${'•'.repeat(Math.max(0, no.length - 5))}${no.slice(-3)}`;
-    s.addEventListener('click', (e) => { const b = e.target.closest('.chips button'); if (!b) return; $$('.chips button').forEach(x => x.setAttribute('aria-pressed', x.textContent === b.textContent)); send({ phone: cc + no, call: b.textContent }).catch(() => {}); });
+    s.innerHTML = `<div class="done" role="status"><h3 tabindex="-1">Your request is in, <span class="w"></span>.</h3><p>Someone from Billions will reach you on <span class="no"></span><span class="said"></span></p>${ENDPOINT ? '' : '<small>Preview: this form isn’t connected yet, so nothing was saved.</small>'}</div>`;
+    $('.w', s).textContent = name.split(/\s+/)[0]; $('.no', s).textContent = `${cc} ${no.slice(0, 2)}${'•'.repeat(Math.max(0, no.length - 5))}${no.slice(-3)}`; $('.said', s).textContent = SAID[said] || '.';
     if (!RM.matches) s.firstElementChild.animate([{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)' });
   });
   $('#carry').style.display = 'none';
@@ -552,10 +557,21 @@ $$('.slot form').forEach(f => f.addEventListener('submit', (e) => {
   if (moved && !nws.some(x => x.checked)) nws[range()].checked = true;
   inp.blur(); sheet.showModal(); if (matchMedia('(pointer:fine)').matches) sName.focus();
 }));
-$('.x', sheet).addEventListener('click', () => sheet.close());
+$$('.x', sheet).forEach(x => x.addEventListener('click', () => sheet.close()));
 $('#sheet-edit').addEventListener('click', () => { sheet.close(); who.inp.focus(); });
 sheet.addEventListener('input', () => { sBad.textContent = ''; });
 sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+/* Joined. One optional question, then the sheet closes and the page confirms. */
+function ask(){
+  $('form', sheet).hidden = true; $('#last').hidden = false; $('#last-n').textContent = who.name.split(/\s+/)[0]; sheet.setAttribute('aria-labelledby', 'last-t');
+  $('#last .chips').innerHTML = WHEN.map(a => `<button type="button" aria-pressed="false">${a}</button>`).join(''); $('#last-t').focus();
+}
+$('#last').addEventListener('click', (e) => {
+  if (e.target.closest('.skip')) return sheet.close();
+  const b = e.target.closest('.chips button'); if (!b || who.said) return;
+  who.said = b.textContent; b.setAttribute('aria-pressed', 'true'); send({ phone: who.cc + who.no, call: who.said }).catch(() => {}); setTimeout(() => sheet.close(), 260);
+});
+sheet.addEventListener('close', () => { if (!who?.name) return; const slot = who.inp.closest('.slot'); thanks(who.name, who.cc, who.no, who.said); $('h3', slot).focus({ preventScroll: true }); });
 const kb = () => { const v = window.visualViewport; if (v) sheet.style.setProperty('--kb', Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)) + 'px'); };
 window.visualViewport?.addEventListener('resize', kb); window.visualViewport?.addEventListener('scroll', kb);
 $('form', sheet).addEventListener('submit', async (e) => {
@@ -564,7 +580,7 @@ $('form', sheet).addEventListener('submit', async (e) => {
   if (name.length < 2) { sBad.textContent = 'Add your name to continue.'; sName.focus(); return; }
   if (!nw) { sBad.textContent = 'Pick the range closest to your net worth.'; nws[0].focus(); return; }
   const b = $('[type=submit]', sheet); b.disabled = true; sBad.textContent = '';
-  try { await send({ name, phone: who.cc + who.no, networth: nw.value, status: share && moved ? status : null }); sheet.close(); thanks(name, who.cc, who.no); }
+  try { await send({ name, phone: who.cc + who.no, networth: nw.value, status: share && moved ? status : null }); who.name = name; ask(); }
   catch { sBad.textContent = 'That didn’t go through. Try again in a moment.'; } b.disabled = false;
 });
 
