@@ -1,31 +1,34 @@
-# Billions waitlist page
+# Billions waitlist pages
 
-A single-file landing page. No build step: everything is in `index.html`.
+Two landing pages, one file each. No build step.
 
-## View it locally
+| Page | For | Address | File |
+| --- | --- | --- | --- |
+| HENRY | High earners whose money has become messy after the first crore | `/henry/` | `henry/index.html` |
+| HNI | People at or near accreditation who want private markets, PMS and a wealth manager | `/hni/` | `hni/index.html` |
 
-Open `index.html` in a browser. You need an internet connection for the fonts and the physics library (Matter.js).
-
-## Put it live with GitHub Pages
-
-1. Go to **Settings > Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Pick **main** and **/ (root)**, then **Save**.
+The main address (`/`) sends people to `/henry/`, so older links still work. Change that in the root `index.html`.
 
 ## Before launch
 
-- **Connect the form.** Sign-ups are not saved until `ENDPOINT`, near the top of the main script in `index.html`, is set to a sign-up URL. The page sends a JSON POST:
-  - on joining: `{ "phone": "+919876543210", "stage": "Strategist" }` (`stage` is `null` if it was not shared)
-  - on answering the follow-up question: `{ "phone": "+919876543210", "messiest": "Too many apps" }`
-  - The URL must allow requests from the page's domain (CORS).
-- Add the registration numbers and a privacy policy link to the footer.
-- Get compliance sign-off, especially on the private markets copy.
+- **Connect the forms.** Sign-ups are not saved until `ENDPOINT`, near the top of the main script in each page, is set to a sign-up URL. Each page sends a JSON POST:
+  - HENRY: `{ "page": "henry", "phone": "+919876543210", "stage": "Strategist" }`, then `{ "page": "henry", "phone": "...", "messiest": "Too many apps" }` if they answer the follow-up
+  - HNI: `{ "page": "hni", "name": "...", "phone": "...", "status": "About ₹70 L from accreditation" }`, then `{ "page": "hni", "phone": "...", "call": "Weekday evenings" }`
+  - `stage` and `status` are `null` if the person chose not to share them
+  - The URL must allow requests from the page's domain (CORS)
+- Add the registration numbers and a privacy policy link to both footers.
+- Get compliance sign-off, especially on private markets, accreditation and "How is Billions paid?".
 
 ## Where to edit
 
-| What | Where in `index.html` |
-| --- | --- |
-| Objects in the pile | `ITEMS` |
-| Wealth stages | `ST` |
-| Assets, minimums and launch status | `AS` |
-| Colours | `:root` at the top |
+| What | HENRY | HNI |
+| --- | --- | --- |
+| Story objects / dots | `ITEMS` | `lay()` (dot positions for each scene), `LAB` and `SRC` (labels and sources) |
+| Interactive section | `ST` (stages), `AS` (assets) | `RT` (SEBI accreditation routes) |
+| Colours | `:root` at the top | `:root` at the top |
+
+## Facts to keep current on the HNI page
+
+- Active companies: 22,23,344 on 30 November 2026, Ministry of Corporate Affairs home page
+- Listed companies: about 5,900 on BSE or NSE, August 2026
+- Accreditation routes: SEBI circular HO/19/34/11(6)2026-AFD-POD1/I/25244/2026, 5 November 2026

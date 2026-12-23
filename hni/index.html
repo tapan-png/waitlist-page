@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billions private access</title>
+<meta name="description" content="Billions opens private markets and PMS to you, with a personal wealth manager to help you choose. Request access.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&text=%E2%82%B9&display=swap" rel="stylesheet">
+<style>
+/* Same palette as the HENRY page. Quieter: lighter type, hairlines, square corners, chartreuse only for "you" and the button. */
+:root{color-scheme:light;--blue:#1b3a7a;--navy:#0b1326;--sky:#e4e8ef;--pale:#eef0f4;--porcelain:#f5f4f1;--plat:#c5cedd;--glow:#7fa3e0;--lime:#ccff00;--soft:#565f73;--hair:rgba(197,206,221,.24);--ease:cubic-bezier(.2,.8,.2,1);--pad:max(6vw,20px)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--navy);color:var(--porcelain);font:400 18px/1.5 'Instrument Sans',Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:400;letter-spacing:-.036em;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(36px,4.8vw,72px)}
+h3{font-weight:500;font-size:20px;letter-spacing:-.015em;line-height:1.25}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.lead{font-size:clamp(18px,1.45vw,21px);line-height:1.45;max-width:32em;text-wrap:pretty}
+.band{padding:clamp(96px,12vw,190px) var(--pad)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:2px;background:var(--lime);color:var(--navy);font-weight:500;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color .3s}
+.btn:hover{background:#dcff5c}
+.fine{font-size:14px;line-height:1.5;color:#aab6cc;max-width:60em}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;z-index:50;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--porcelain);color:var(--navy);border-radius:3px;padding:5px 5px 5px 20px;box-shadow:0 0 0 1px rgba(11,19,38,.08),0 14px 40px rgba(5,10,25,.2);width:max-content;max-width:calc(100vw - 24px)}
+.nav b{font:800 15px/1 Archivo,'Instrument Sans',sans-serif;font-stretch:125%;letter-spacing:.02em;margin-right:14px}
+.nav a.t{padding:12px 14px;font-size:15px;color:var(--navy);text-decoration:none}
+.nav a.t:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.nav .btn{min-height:44px;font-size:15px;padding:0 18px;background:var(--navy);color:#fff}
+@media(max-width:680px){.nav a.t{display:none}.nav{width:calc(100vw - 24px);justify-content:space-between}}
+</style>
+<header class="nav"><b>BILLIONS</b><a class="t" href="#close">How close are you?</a><a class="t" href="#inside">What’s inside</a><a class="btn" href="#access">Request access</a></header>
+
+<main>
+<!-- ================= The story ================= -->
+<style>
+#story{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--navy);transition:background-color 1.2s ease}
+#stage::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 78% 20%,rgba(96,136,214,.22),transparent 72%)}
+#stage[data-b="5"]{background:#16306a}
+#cv{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.copy{position:absolute;z-index:3;pointer-events:none}
+.copy form,.copy button,.copy a{pointer-events:auto}
+.fade{opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .35s ease,transform .6s var(--ease),visibility 0s .35s}
+.fade.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease .15s,transform 1s var(--ease) .15s,visibility 0s}
+#hero{left:var(--pad);top:clamp(104px,20svh,220px);width:min(88vw,760px)}
+#hero h1{font-size:clamp(46px,min(7vw,12.5svh),108px);max-width:7.4em}
+#hero .lead{margin:clamp(18px,2.6svh,28px) 0 clamp(22px,3.6svh,36px);max-width:27em;color:#dfe5ef}
+.form{display:flex;gap:0;background:var(--porcelain);color:var(--navy);border-radius:2px;padding:4px;max-width:600px}
+.form input,.form select{border:0;background:none;font-size:17px;min-height:50px;padding:0 14px}
+.form input{flex:1 1 0;width:40px}
+.form select{-webkit-appearance:none;appearance:none;flex:none;width:84px;padding:0 26px 0 14px;font-size:16px;cursor:pointer;border-left:1px solid rgba(11,19,38,.16);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%230b1326' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 10px center/12px 12px}
+.form input::placeholder{color:#626c81}
+.msg{min-height:24px;margin-top:12px;font-size:15px;color:var(--plat)}
+.done{background:var(--porcelain);color:var(--navy);border-radius:2px;padding:24px 26px;max-width:600px;pointer-events:auto}
+.done h3{font-size:24px;font-weight:400}.done p{font-size:16px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips button{border:1px solid rgba(11,19,38,.25);background:none;border-radius:2px;min-height:44px;padding:0 14px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff}
+.done small{display:block;margin-top:14px;font-size:14px;color:var(--soft)}
+#hint{position:absolute;right:var(--pad);bottom:28px;z-index:3;font-size:16px;color:var(--plat)}
+@media(max-width:560px){.form{flex-wrap:wrap}.form input[type=text]{flex:1 0 100%;border-bottom:1px solid rgba(11,19,38,.14)}.form select{border-left:0}.form .btn{padding:0 18px}#hint{display:none}}
+
+#tell{left:var(--pad);top:clamp(92px,14svh,150px);width:min(88vw,1100px)}
+#num{font-size:clamp(56px,min(11.5vw,22svh),190px);line-height:.95;letter-spacing:-.045em;margin-left:-.035em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#lab{font-size:clamp(17px,1.4vw,20px);color:var(--plat);margin-top:10px}
+#num.off,#lab.off{display:none}
+.beats{display:grid;margin-top:clamp(18px,3.4svh,36px)}
+.beats>div{grid-area:1/1}
+.beats h2{font-size:clamp(28px,3.4vw,52px)}
+.beats p{margin-top:14px;color:#dfe5ef}
+#stage[data-b="4"] #tell,#stage[data-b="5"] #tell,#stage[data-b="6"] #tell{width:41vw}
+#stage[data-b="4"] #num,#stage[data-b="5"] #num{font-size:clamp(52px,min(8.4vw,17svh),140px)}
+#stage[data-b="6"] #tell{top:24svh}#stage[data-b="6"] .beats h2{font-size:clamp(32px,4.2vw,64px)}
+#src{left:var(--pad);bottom:24px;font-size:13px;color:#a3afc6;max-width:min(70vw,44em)}
+.tag{position:absolute;z-index:3;left:0;top:0;font-size:15px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s}
+#hi{background:var(--porcelain);color:var(--navy);padding:11px 15px;border-radius:2px;font-size:15px}
+#hi small{display:block;font-size:13px;color:var(--soft)}
+@media(max-width:900px){#hint{display:none}#stage[data-b] #tell{width:auto;right:var(--pad)}#stage[data-b="6"] #tell{top:clamp(92px,13svh,130px)}#src{max-width:none;right:var(--pad);bottom:14px}}
+
+/* phone */
+#side{left:var(--pad);top:50%;transform:translateY(-50%);width:min(44%,560px);display:grid}
+#side>div{grid-area:1/1;align-self:center}
+#side h2{font-size:clamp(36px,4.6vw,72px)}#side p{margin-top:20px;color:#dfe5ef}
+#phwrap{position:absolute;z-index:2;width:320px;height:660px;right:14vw;top:50%;margin-top:-330px;transform:scale(var(--ps,1));pointer-events:none}
+#phone{position:absolute;inset:0;transform:translateY(140vh);border-radius:44px;background:#05080f;padding:8px;box-shadow:0 50px 110px rgba(0,0,0,.5),inset 0 0 0 1px #4a5674}
+#screen{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#fff;color:#111;font-size:14px;line-height:1.38}
+.scr{position:absolute;inset:0;transition:transform .9s var(--ease),opacity .5s;transform:translateX(104%);opacity:0;background:#fff;padding:46px 18px 18px}
+.scr.on{transform:none;opacity:1}.scr.was{transform:translateX(-30%);opacity:0}
+.scr h4{margin:0;font-size:16px;font-weight:500}
+.rm{display:flex;gap:12px;align-items:center;background:var(--navy);color:#fff;margin:-46px -18px 0;padding:52px 18px 20px}
+.rm i{width:46px;height:46px;border-radius:50%;background:var(--plat);color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:500;flex:none}
+.rm b{font-weight:500;font-size:16px;display:block}.rm span{font-size:13px;color:#b8c4dc}
+.blk{border:1px solid #e1e4ea;padding:13px 14px;margin-top:12px}
+.blk b{font-weight:500;display:block}.blk span{font-size:13px;color:#5b616e;display:block;margin-top:3px}
+.todo{display:flex;gap:10px;padding:10px 0;border-bottom:1px dotted #c5c9d2}
+.todo i{width:18px;height:18px;border-radius:50%;border:1.5px solid #9aa1ae;flex:none;margin-top:1px}.todo.x i{background:#1f5c4a;border-color:#1f5c4a;box-shadow:inset 0 0 0 4px #fff}
+.todo.x{color:#6a6f7a}
+#s1{background:#121212;color:#f3f3ee}
+#s1 .tabs{display:flex;gap:18px;border-bottom:1px solid #333;margin:16px 0 6px;color:#a5a59d;font-weight:500}
+#s1 .tabs span{padding-bottom:9px}#s1 .tabs .on{color:#fff;box-shadow:0 2px 0 var(--lime)}
+#s1 .blk{border-color:#343434;background:#1b1b1b}#s1 .blk span{color:#b5b5ad}
+#s1 .blk u{display:inline-block;margin-top:11px;text-decoration:none;background:var(--lime);color:#121212;font-weight:500;font-size:13px;padding:8px 13px;border-radius:2px}
+#s1 .blk.q u{background:none;color:#fff;box-shadow:inset 0 0 0 1px #5a5a5a}
+.stp{position:relative;padding:0 0 22px 28px}
+.stp::before{content:"";position:absolute;left:0;top:3px;width:13px;height:13px;border-radius:50%;border:1.5px solid #9aa1ae;background:#fff;z-index:1}
+.stp:not(:last-child)::after{content:"";position:absolute;left:6px;top:12px;bottom:-4px;width:1px;background:#c5c9d2}
+.stp.x::before{background:var(--navy);border-color:var(--navy)}.stp.n::before{background:var(--lime);border-color:var(--navy)}
+.stp b{font-weight:500;display:block}.stp span{font-size:13px;color:#5b616e}
+@media(max-width:900px){#side{top:86px;transform:none;right:var(--pad);width:auto}#side>div{align-self:start}#side h2{font-size:clamp(32px,6.6vw,52px)}#side p{margin-top:10px;font-size:17px}
+#phwrap{right:auto;left:50%;margin:0 0 0 -160px;top:auto;bottom:calc(-660px*(1 - var(--ps,1)) - 40px);transform-origin:50% 0}}
+</style>
+<section id="story" aria-label="Most of the market is not listed">
+<div id="stage" data-b="0">
+  <canvas id="cv" aria-hidden="true"></canvas>
+
+  <div class="copy fade on" id="hero" data-on="0">
+    <h1>Most of the market isn’t listed.</h1>
+    <p class="lead">Billions opens private markets and PMS to you, with a personal wealth manager to help you choose.</p>
+    <div class="slot" data-form="hero">
+      <form class="form" novalidate>
+        <label class="sr" for="name-hero">Your name</label><input id="name-hero" type="text" autocomplete="name" placeholder="Your name">
+        <label class="sr" for="cc-hero">Country code</label>
+        <select id="cc-hero"><option value="+91">+91</option><option value="+971">+971</option><option value="+1">+1</option><option value="+44">+44</option><option value="+65">+65</option><option value="+61">+61</option><option value="+49">+49</option></select>
+        <label class="sr" for="phone-hero">Mobile number</label><input id="phone-hero" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Mobile">
+        <button class="btn" type="submit">Request access</button>
+      </form>
+      <p class="msg" role="status">For accredited investors, and people close to it.</p>
+    </div>
+  </div>
+  <p class="fade on" id="hint" data-on="0">Scroll</p>
+
+  <div class="copy fade" id="tell" data-on="1 2 3 4 5 6">
+    <div id="num">0</div><div id="lab"></div>
+    <div class="beats">
+      <div class="fade" data-on="1"><h2>This is every active company in India.</h2><p class="lead">Each dot is a thousand of them.</p></div>
+      <div class="fade" data-on="2"><h2>These six dots are the stock market.</h2><p class="lead">Every share, index fund and hot tip picks from here.</p></div>
+      <div class="fade" data-on="3"><h2>The rest never shows up on your app.</h2><p class="lead">Most are too small to matter. A few are companies you’ll be reading about in five years.</p></div>
+      <div class="fade" data-on="4"><h2>There’s a line in front of it.</h2><p class="lead">SEBI calls it accreditation. Angel funds are only for people across it, and it lifts the minimums on AIFs and PMS.</p></div>
+      <div class="fade" data-on="5"><h2>In November, the line moved.</h2><p class="lead">Shares, funds, NPS and other securities worth ₹5 crore now count on their own. No income proof needed. You may already be across.</p></div>
+      <div class="fade" data-on="6"><h2>Then someone new calls.</h2><p class="lead">Ask wealthy clients what bothers them most and it isn’t returns. It’s that their adviser keeps changing, and each one starts from zero.</p></div>
+    </div>
+  </div>
+  <div class="tag" id="you">You</div>
+  <div class="tag" id="hi">Hi, I’m your new relationship manager.<small id="hidate">March 2024</small></div>
+  <p class="copy fade" id="src" data-on="1 2 3 4 5 6"></p>
+
+  <div id="phwrap" aria-hidden="true"><div id="phone"><div id="screen">
+    <div class="scr on" id="s0">
+      <div class="rm"><i>AM</i><div><b>Ananya Mehta</b><span>Your wealth manager</span></div></div>
+      <div class="blk"><b>Next meeting</b><span>Tuesday 12 January, 6:30 pm</span></div>
+      <h4 style="margin-top:18px">What we discussed</h4>
+      <div class="blk" style="margin-top:8px"><b>18 December</b><span>Moving some of the ESOP money out of one stock. Compared two PMS strategies. Private credit parked until March.</span></div>
+      <h4 style="margin-top:18px">To do</h4>
+      <div class="todo x"><i></i>Share the PMS fee comparison</div>
+      <div class="todo x"><i></i>Upload holding statement</div>
+      <div class="todo"><i></i>Read the health tech deal note</div>
+      <h4 style="margin-top:18px">Documents</h4><div class="todo" style="border:0">6 shared with you</div>
+    </div>
+    <div class="scr" id="s1"><h4 style="font-size:20px">Private</h4>
+      <div class="tabs"><span class="on">Startups</span><span>Private funds</span><span>Pre-IPO</span></div>
+      <div class="blk"><b>Health tech company</b><span>Series A. The name opens once you join the angel fund.</span><u>Read the deal note</u></div>
+      <div class="blk q"><b>Climate hardware company</b><span>Global startup. Open without accreditation.</span><u>Read the deal note</u></div>
+      <div class="blk q"><b>Talk it through</b><span>Ananya has notes on both.</span><u>Pick a time</u></div>
+    </div>
+    <div class="scr" id="s2"><h4 style="font-size:20px">Health tech company</h4><p style="color:#5b616e;margin:4px 0 24px">Series A, through the angel fund</p>
+      <div class="stp x"><b>You committed ₹25 L</b><span>18 December</span></div>
+      <div class="stp n"><b>Pay-in due</b><span>By 12 January, from Private Capital</span></div>
+      <div class="stp"><b>Units allotted</b><span>Once the round closes</span></div>
+      <div class="stp"><b>Units in your demat</b><span>We’ll tell you when they land</span></div>
+      <div class="blk"><b>Company update</b><span>Second hospital chain signed. The founder’s note is attached.</span></div>
+      <div class="blk"><b>Documents</b><span>Deal note, contribution agreement, fund papers</span></div>
+    </div>
+  </div></div></div>
+  <div class="copy" id="side">
+    <div class="fade" data-on="7"><h2>So we gave yours a memory.</h2><p class="lead">You get a named wealth manager. Every meeting, decision and document stays on record in the app, so nobody asks you twice.</p></div>
+    <div class="fade" data-on="8"><h2>They bring you a few, not everything.</h2><p class="lead">Startups, private funds, pre-IPO and PMS, with the papers attached and someone to argue it through with.</p></div>
+    <div class="fade" data-on="9"><h2>And you always know what’s next.</h2><p class="lead">What you’ve committed, when money is due, and where your units are. No chasing anyone for an update.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- ================= How close are you? ================= -->
+<style>
+#close{background:var(--porcelain);color:var(--navy);padding-top:clamp(92px,8vw,118px)}
+#close .g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);margin-top:clamp(28px,3vw,44px)}
+.sld+.sld{margin-top:30px}
+.sld label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:17px}
+.sld output{font-size:26px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sld small{display:block;font-size:14px;color:var(--soft)}
+.sld input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(var(--navy),var(--navy)) 0 50%/var(--p,50%) 2px no-repeat,linear-gradient(rgba(11,19,38,.2),rgba(11,19,38,.2)) 0 50%/100% 1px no-repeat;cursor:grab;touch-action:pan-y}
+.sld input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--navy);border:0;box-shadow:0 0 0 6px var(--porcelain)}
+.sld input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--navy);border:0}
+.nri{display:flex;align-items:center;gap:12px;margin-top:30px;min-height:44px;font-size:17px;cursor:pointer}
+.nri input{width:22px;height:22px;accent-color:var(--navy);margin:0}
+#verdict{font-size:clamp(40px,5.4vw,82px);letter-spacing:-.04em;line-height:1}
+#vsub{margin-top:12px;font-size:18px;max-width:30em;min-height:3em}
+.rts{position:relative;margin-top:34px;background:var(--navy);color:var(--porcelain);padding:28px 28px 12px;border-radius:2px;transition:background-color .8s}
+.rts.in{background:#16306a}
+.rt{padding-bottom:22px}
+.rt div:first-child{display:flex;justify-content:space-between;gap:16px;font-size:16px}
+.rt div:first-child span:last-child{color:var(--plat);font-variant-numeric:tabular-nums;text-align:right}
+.tr{position:relative;height:26px;margin-top:2px}
+.tr::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--hair)}
+.tr::after{content:"";position:absolute;left:78%;top:1px;bottom:1px;width:1px;background:var(--porcelain)}
+.tr i{position:absolute;left:calc(var(--x,0)*1%);top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--plat);transition:background-color .4s,box-shadow .4s}
+.rt.best .tr i,.rt.ok .tr i{background:var(--lime)}
+.rt.ok .tr i{box-shadow:0 0 0 6px rgba(204,255,0,.18)}
+.opn{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:30px}
+.opn h3{font-size:16px;margin-bottom:8px}
+.opn ul{list-style:none;margin:0;padding:0;font-size:17px}
+.opn li{border-top:1px solid rgba(11,19,38,.18);padding:9px 0;transition:color .5s}
+.opn .shut li{color:#6b7487}
+#close .fine{color:var(--soft);margin-top:44px}
+#close .btn{margin-top:28px;background:var(--navy);color:#fff}
+@media(max-width:900px){#close .g{grid-template-columns:1fr}.rts{padding:22px 18px 6px}}
+</style>
+<section class="band" id="close"><div class="wrap">
+  <h2>How close are you?</h2>
+  <p class="lead" style="margin-top:14px">There are four ways to be accredited, and any one is enough. Move these to match your own numbers. Nothing here is saved.</p>
+  <div class="g">
+    <div>
+      <div class="sld"><label for="sec"><span>Securities you hold</span><output id="o-sec"></output></label><small>Shares, mutual funds, NPS, overseas and unlisted in demat</small><input type="range" id="sec" min="0" max="120" value="42" step="1"></div>
+      <div class="sld"><label for="nw"><span>Net worth</span><output id="o-nw"></output></label><small>Everything you own, less what you owe, without your home</small><input type="range" id="nw" min="0" max="200" value="68" step="1"></div>
+      <div class="sld"><label for="inc"><span>Yearly income</span><output id="o-inc"></output></label><small>As in your tax return</small><input type="range" id="inc" min="0" max="60" value="16" step="1"></div>
+      <label class="nri" for="nri"><input type="checkbox" id="nri">I live outside India</label>
+    </div>
+    <div>
+      <div id="verdict" aria-live="polite">₹80 L away</div>
+      <p id="vsub"></p>
+      <div class="rts" id="rts"></div>
+      <div class="opn">
+        <div><h3>Open to you now</h3><ul><li>PMS, from ₹50 lakh</li><li>US stocks and ETFs</li><li>Global startups</li></ul></div>
+        <div id="gate" class="shut"><h3 id="gateh">Opens once you’re across</h3><ul><li>Indian startups</li><li>Private funds</li><li>Pre-IPO</li></ul></div>
+      </div>
+      <a class="btn" href="#access">Talk to us about it</a>
+    </div>
+  </div>
+  <p class="fine">A guide, not a decision. A recognised accreditation agency or an eligible fund manager decides from your documents, and it lasts three years. Thresholds are SEBI’s for individuals, as of December 2026.</p>
+</div></section>
+
+<!-- ================= What's inside ================= -->
+<style>
+#inside .top{display:grid;grid-template-columns:1.3fr 1fr;gap:24px 60px;align-items:end}
+.pr{margin-top:clamp(44px,5vw,80px)}
+.row{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,2.6fr) minmax(0,2.2fr) minmax(0,3.2fr);gap:10px 36px;padding:28px 0;border-top:1px solid var(--hair);position:relative}
+.row::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--lime);transform:scaleX(0);transform-origin:0 50%;transition:transform .8s var(--ease)}
+.row:hover::before{transform:scaleX(1)}
+.row:last-child{border-bottom:1px solid var(--hair)}
+.row h3{font-size:clamp(24px,2.2vw,32px);font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.row h3 span{display:block;font-size:16px;letter-spacing:0;color:var(--plat);margin-top:8px;line-height:1.4}
+.row p{font-size:17px;line-height:1.42}.row p b{display:block;font-weight:400;font-size:14px;color:#a3afc6;margin-bottom:3px}
+@media(max-width:900px){#inside .top{grid-template-columns:1fr}.row{grid-template-columns:1fr 1fr}.row h3,.row p:last-child{grid-column:1/-1}}
+</style>
+<section class="band" id="inside"><div class="wrap">
+  <div class="top"><h2>What’s on the other side, plainly</h2><p class="lead" style="color:#dfe5ef">Private doesn’t mean better. It means different trade-offs, and you should see them before anyone pitches you.</p></div>
+  <div class="pr">
+    <div class="row"><h3>PMS<span>A manager runs a stock portfolio in your own demat</span></h3><p><b>Starts at</b>₹50 lakh</p><p><b>Money tied up</b>Usually not, though exit fees can apply</p><p><b>Worth knowing</b>Fees differ a lot. Compare them before you compare returns.</p></div>
+    <div class="row"><h3>Private funds<span>Credit, property and companies off the exchange</span></h3><p><b>Starts at</b>₹1 crore, can be lower once accredited</p><p><b>Money tied up</b>Three years at the very least</p><p><b>Worth knowing</b>They call your money in parts, so you need cash ready.</p></div>
+    <div class="row"><h3>Startups<span>Early stakes through our angel fund</span></h3><p><b>Starts at</b>Set deal by deal</p><p><b>Money tied up</b>Years, with no fixed exit</p><p><b>Worth knowing</b>Most startups fail. Size every cheque with that in mind.</p></div>
+    <div class="row"><h3>Pre-IPO<span>Shares in companies that haven’t listed yet</span></h3><p><b>Starts at</b>Set company by company</p><p><b>Money tied up</b>Until it lists, and usually six months after</p><p><b>Worth knowing</b>The listing can come late, come cheap, or not come at all.</p></div>
+    <div class="row"><h3>Global startups<span>Early companies outside India</span></h3><p><b>Starts at</b>Set deal by deal</p><p><b>Money tied up</b>Years, with no fixed exit</p><p><b>Worth knowing</b>You don’t need to be accredited. You do take currency risk.</p></div>
+  </div>
+  <p class="fine" style="margin-top:36px">This describes types of investment, not any fund or offer. Private market products are offered privately, only to eligible investors.</p>
+</div></section>
+
+<!-- ================= Person and app ================= -->
+<style>
+#both{background:#16306a}
+.two{display:grid;grid-template-columns:1fr 1px 1fr;gap:clamp(28px,5vw,80px);margin-top:clamp(44px,5vw,80px)}
+.two>i{background:linear-gradient(var(--plat),transparent)}
+.two h3{font-size:clamp(24px,2.2vw,32px);font-weight:400;letter-spacing:-.03em}
+.two ul{list-style:none;margin:22px 0 0;padding:0}
+.two li{font-size:19px;line-height:1.4;padding:15px 0;border-top:1px solid var(--hair)}
+@media(max-width:760px){.two{grid-template-columns:1fr}.two>i{display:none}}
+</style>
+<section class="band" id="both"><div class="wrap">
+  <h2>A person for the judgement. An app for the rest.</h2>
+  <div class="two">
+    <div><h3>Your wealth manager</h3><ul><li>Learns what you own, owe and are planning for</li><li>Brings you the few deals, funds and managers worth your time</li><li>Tells you when something doesn’t suit you</li><li>Helps you get your accreditation papers together</li></ul></div><i></i>
+    <div><h3>The app</h3><ul><li>Remembers every meeting, decision and document</li><li>Shows what you’ve committed and what’s due next</li><li>Puts shares and funds you hold elsewhere in the same view</li><li>Is there at 11 pm, when you actually look at this</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ================= Questions ================= -->
+<style>
+#ask{background:var(--porcelain);color:var(--navy)}
+#ask .g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px 80px}
+details{border-top:1px solid rgba(11,19,38,.25)}details:last-child{border-bottom:1px solid rgba(11,19,38,.25)}
+summary{list-style:none;cursor:pointer;font-size:clamp(19px,1.6vw,23px);letter-spacing:-.018em;padding:24px 44px 24px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:16px;height:16px;margin-top:-8px;background:linear-gradient(currentColor,currentColor) 50%/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 50%/1px 100% no-repeat;transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 44px 26px 0;font-size:17px;max-width:40em}
+@media(max-width:820px){#ask .g{grid-template-columns:1fr}}
+</style>
+<section class="band" id="ask"><div class="wrap g">
+  <h2>What you’d ask us over coffee</h2>
+  <div>
+    <details open><summary>Do I have to be accredited to join?</summary><p>No. PMS, US stocks and global startups don’t need it. For the rest, your wealth manager helps you work out the quickest route and what to send.</p></details>
+    <details><summary>How is Billions paid?</summary><p>We distribute funds and PMS, so the companies behind them pay us a commission. Ask your manager what it is on anything they bring you, before you decide.</p></details>
+    <details><summary>Will my wealth manager change?</summary><p>You get one named person. If that ever has to change, your notes, decisions and documents stay where they are, so you don’t start again.</p></details>
+    <details><summary>I already have a private banker. Is that a problem?</summary><p>Not at all. Link the shares and funds you hold elsewhere and see them together. Plenty of people want a second opinion.</p></details>
+    <details><summary>I live outside India. Can I invest?</summary><p>Yes. Under SEBI’s current rules, people resident outside India are treated as accredited. The fund still checks and records it.</p></details>
+  </div>
+</div></section>
+
+<!-- ================= Access ================= -->
+<style>
+#access{position:relative;overflow:hidden}
+#access::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 85% 100%,rgba(96,136,214,.3),transparent 70%)}
+#access .g{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:44px 64px;align-items:end}
+#access h2{font-size:clamp(44px,7vw,108px)}
+#carry{margin-bottom:14px;font-size:16px;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+#carry button{border:0;background:none;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0}
+footer{background:#070c19;color:#b4bfd4;padding:clamp(48px,6vw,88px) var(--pad) 40px;font-size:14px;line-height:1.55;overflow:hidden}
+footer .wm{font:800 clamp(38px,14.8vw,218px)/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.03em;color:var(--porcelain);display:block;margin:0 0 clamp(32px,4vw,56px) -.05em}
+footer .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 60px}
+@media(max-width:820px){#access .g,footer .c{grid-template-columns:1fr}}
+</style>
+<section class="band" id="access"><div class="wrap g">
+  <h2>You’re closer than you think.</h2>
+  <div>
+    <div id="carry"><span id="carryt"></span><button type="button" id="carryx" aria-pressed="false">Don’t share this</button></div>
+    <div class="slot" data-form="access">
+      <form class="form" novalidate>
+        <label class="sr" for="name-access">Your name</label><input id="name-access" type="text" autocomplete="name" placeholder="Your name">
+        <label class="sr" for="cc-access">Country code</label>
+        <select id="cc-access"><option value="+91">+91</option><option value="+971">+971</option><option value="+1">+1</option><option value="+44">+44</option><option value="+65">+65</option><option value="+61">+61</option><option value="+49">+49</option></select>
+        <label class="sr" for="phone-access">Mobile number</label><input id="phone-access" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Mobile">
+        <button class="btn" type="submit">Request access</button>
+      </form>
+      <p class="msg" role="status">A person will get in touch, not a bot.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span class="wm">BILLIONS</span>
+  <div class="c">
+    <p>Investments in securities markets are subject to market risks. Read all related documents carefully before investing. Private market investments are illiquid and you can lose all the money you put in. Nothing on this page is investment advice or an offer to buy any security or fund.</p>
+    <p>Registration numbers (AMFI ARN, APMI, SEBI RA, SEBI AIF and Dhan’s broking registration) will be listed here before launch. The screens, people and deals shown are samples. Infinyte is now Billions. © 2026 Billions.</p>
+  </div></div></footer>
+
+<script>
+{
+/* ---------- To go live: put your sign-up URL here. Empty = preview, nothing is saved. ---------- */
+const ENDPOINT = '';
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
+const ez = (t) => t < .5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2;
+
+/* ================= The dots. One dot = 1,000 active companies: 22,23,344 at 30 Nov 2026 (MCA). About 5,900 are listed, so six dots. ================= */
+const N = 2223, S6 = 6;
+const stage = $('#stage'), story = $('#story'), cv = $('#cv'), cx = cv.getContext('2d');
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const A = new Float32Array(N), B = new Float32Array(N), C = new Float32Array(N); for (let i = 0; i < N; i++) { A[i] = rnd(); B[i] = rnd(); C[i] = rnd(); }
+const G = 0.7548776662, G2 = 0.5698402909; // even scatter
+let W = 0, H = 0, wide = true, cell = new Int32Array(N), cols = 1, gap = 10, gx = 0, gy = 0, ph = { x: 0, y: 0 }, busts = [];
+
+function bust(k){ // sample points inside a head-and-shoulders shape
+  const c = document.createElement('canvas'); c.width = c.height = 220; const g = c.getContext('2d', { willReadFrequently: true });
+  const el = (x, y, a, b) => { g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
+  const w = [84, 74, 92][k]; el(110, 70, 30, 38); g.fillRect(97, 96, 26, 34);
+  if (k === 1) { el(110, 66, 37, 42); el(110, 88, 40, 38); el(110, 20, 15, 14); } if (k === 2) { el(110, 57, 33, 31); el(110, 90, 28, 27); }
+  g.beginPath(); g.moveTo(110 - w, 214); g.bezierCurveTo(110 - w, 150, 110 - w * .55, 134, 97, 126); g.lineTo(123, 126); g.bezierCurveTo(110 + w * .55, 134, 110 + w, 150, 110 + w, 214); g.fill();
+  const d = g.getImageData(0, 0, 220, 220).data, out = []; let q = 0;
+  while (out.length < N && q < 4e5) { const x = (q * G) % 1, y = (q * G2) % 1; q++; if (d[((y * 220 | 0) * 220 + (x * 220 | 0)) * 4 + 3] > 128) out.push([x - .5, y - .5]); }
+  return out;
+}
+function measure(){
+  W = stage.clientWidth; H = stage.clientHeight; wide = W > 900; const d = Math.min(2, devicePixelRatio || 1);
+  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  story.style.height = (sum + 1) * H + 'px';
+  const pad = Math.max(W * .06, 20), top = H * (wide ? .56 : .56), aw = W - pad * 2, ah = H * (wide ? .93 : .92) - top;
+  cols = Math.ceil(Math.sqrt(N * aw / ah)); gap = aw / (cols - 1); while (Math.ceil(N / cols) * gap > ah) { cols++; gap = aw / (cols - 1); } gx = pad; gy = top;
+  const rw = Math.ceil(N / cols), spots = [[.1,.3],[.27,.7],[.44,.26],[.6,.62],[.77,.36],[.9,.74]].map(([x, y]) => Math.floor(y * rw) * cols + Math.floor(x * cols)), used = new Set(spots); let k = 0;
+  for (let i = 0; i < N; i++) { if (i < S6) cell[i] = spots[i]; else { while (used.has(k)) k++; cell[i] = k++; } }
+  if (!busts.length) busts = [bust(0), bust(1), bust(2)];
+  const ps = wide ? cl(H * .8 / 660, .6, 1.12) : cl(Math.min(W * .74 / 320, (H - 360) / 560), .6, 1); $('#phwrap').style.setProperty('--ps', ps);
+  const r = $('#phwrap').getBoundingClientRect(), s = stage.getBoundingClientRect(); ph = { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, h: r.height };
+}
+const YOU = () => wide ? [W * .62, H * .66] : [W * .5, H * .645];
+const lineAt = (m) => wide ? mix(W * .7, W * .52, m) : mix(H * .74, H * .55, m); // m: 0 before, 1 after the rule change
+const SL = [330,760,1040,1290,1620,1880], ball = Array.from({ length: N }, (_, i) => i < S6 ? SL[i] : SL.includes(i) ? SL.indexOf(i) : i); // spread the six over the globe
+const o = [0, 0, 0, 0, 0]; // x, y, radius, alpha, chartreuse
+function lay(b, i, T, t){
+  const sp = i < S6; let x, y, r, a, c = sp ? 1 : 0;
+  if (b === 0) { const R = wide ? Math.min(W * .27, H * .4) : Math.min(W * .56, H * .3), X = wide ? W * .755 : W * .6, Y = wide ? H * .54 : H * (W < 500 ? 1.02 : .95), n = ball[i], v = 1 - 2 * (n + .5) / N, s = Math.sqrt(1 - v * v), th = n * 2.39996 + T * .07, z = s * Math.sin(th);
+    x = X + R * s * Math.cos(th); y = Y - R * v * .97; const dz = (z + 1) / 2; r = .7 + dz * 1.35 + (sp ? 2.2 : 0); a = sp ? .35 + dz * .65 : .1 + dz * .75; }
+  else if (b <= 3) { const k = cell[i], q = k % cols, w = (k / cols) | 0; x = gx + q * gap; y = gy + w * gap; r = gap * .15; a = .62;
+    if (b === 2) { a = sp ? 1 : .17; r = sp ? Math.max(6, gap * .5) + Math.sin(T * 1.6 + i) * .6 : r; }
+    if (b === 3) { const h = Math.sin(q * .16 + w * .22 - T * .9); a = sp ? .5 : .5 + h * .42; r = sp ? gap * .2 : gap * (.17 + h * .06); y += h * gap * .16; }
+    if (b === 1) c = 0; }
+  else if (b <= 5) { const m = b === 4 ? 0 : 1, L = lineAt(m), u = (i * G + .13) % 1, v = (i * G2 + .37) % 1, [yx, yy] = YOU();
+    if (sp && i === 0) { x = yx; y = yy; r = 7 + (m ? Math.sin(T * 2) * .8 : 0); a = 1; }
+    else { if (wide) { x = L + 14 + u * (W - L - 8); y = v * H; } else { y = L + 12 + u * (H - L); x = v * W; }
+      x += Math.sin(T * .35 + A[i] * 6.3) * 4; y += Math.cos(T * .3 + B[i] * 6.3) * 4; r = 1.1 + C[i] * 1.1; a = .22 + C[i] * .6; c = 0;
+      if (!wide) a *= cl((H - 44 - y) / 46); if (m) { const dx = x - yx, dy = y - yy, d = Math.hypot(dx, dy) || 1, Q = wide ? 78 : 46; if (d < Q) { const e = (Q + (d / Q) * 10) / d; x = yx + dx * e; y = yy + dy * e; a = .95; } } } }
+  else if (b === 6) { const f3 = cl(t * 3, 0, 2.999), k = f3 | 0, f = f3 - k, e = RM.matches ? 1 : ez(cl(f / .42)), P = busts[k], Q = busts[Math.max(0, k - 1)], sz = wide ? Math.min(W * .42, H * .72) : Math.min(W * .9, H * .42), X = wide ? W * .73 : W * .5, Y = wide ? H * .56 : H * .68, bump = k && !RM.matches ? Math.sin(Math.PI * cl(f / .42)) : 0, p = P[i], q = Q[(i * 7) % N];
+    x = X + mix(q[0], p[0], e) * sz + (A[i] - .5) * bump * sz * .7; y = Y + mix(q[1], p[1], e) * sz + (B[i] - .5) * bump * sz * .5; if (!k) { x = X + p[0] * sz; y = Y + p[1] * sz; }
+    x += Math.sin(T * .8 + A[i] * 6.3) * 1.4; y += Math.cos(T * .7 + B[i] * 6.3) * 1.4; r = 1 + C[i] * .8; a = (.5 + C[i] * .5) * (1 - bump * .4); c = 0; }
+  else { const an = i * 2.39996 + T * (.03 + A[i] * .03), R = (wide ? H * .52 : W * .62) * (.82 + B[i] * .5); x = ph.x + Math.cos(an) * R * 1.02; y = ph.y + Math.sin(an) * R * .82; r = .7 + C[i] * .9 + (sp ? 1.6 : 0); a = (sp ? .7 : .1 + C[i] * .32) * (wide ? cl((x - W * .46) / (W * .1)) : cl((y - H * .36) / (H * .08))); }
+  o[0] = x; o[1] = y; o[2] = r; o[3] = a; o[4] = c;
+}
+function draw(b, t, T){
+  cx.clearRect(0, 0, W, H);
+  const run = b === 0 ? 1 : RM.matches ? 1 : cl(t / (b === 7 ? .8 : b === 6 ? .17 : .62));
+  for (let i = 0; i < N; i++) {
+    const s = ez(cl(run * 1.4 - A[i] * .4)); lay(b, i, T, t); let [x, y, r, a, c] = o;
+    if (s < 1) { lay(b - 1, i, T, 1); x = mix(o[0], x, s); y = mix(o[1], y, s); r = mix(o[2], r, s); a = mix(o[3], a, s); c = mix(o[4], c, s); }
+    if (a < .02 || x < -9 || y < -9 || x > W + 9 || y > H + 9) continue;
+    cx.globalAlpha = a; cx.fillStyle = c > .01 ? `rgb(${mix(197, 204, c)},${mix(206, 255, c)},${mix(221, 0, c)})` : '#c5cedd';
+    cx.beginPath(); cx.arc(x, y, Math.max(.4, r), 0, 6.2832); cx.fill();
+  }
+  // the line
+  let show = b === 4 ? run : b === 5 ? 1 : b === 6 ? 1 - cl(run * 2) : 0;
+  if (show > 0) { const L = lineAt(b === 4 ? 0 : ez(cl(run * 1.15))), v = ez(cl(show)); cx.globalAlpha = .85 * (b === 6 ? show : 1); cx.fillStyle = '#f5f4f1'; if (wide) cx.fillRect(L, H * .5 * (1 - v), 1, H * v); else cx.fillRect(W * .5 * (1 - v), L, W * v, 1); }
+  cx.globalAlpha = 1;
+  const you = $('#you'), [yx, yy] = YOU(); you.style.opacity = (b === 4 && run > .9) || (b === 5) ? 1 : 0; you.style.transform = `translate(${yx - 13}px,${yy + 16}px)`;
+  const hi = $('#hi'), f3 = cl(t * 3, 0, 2.999); hi.style.opacity = b === 6 && (f3 % 1) > .5 && (f3 % 1) < .97 ? 1 : 0; if (b === 6) { $('#hidate').textContent = ['March 2024','January 2025','August 2026'][f3 | 0]; hi.style.transform = wide ? `translate(${W * .73 - 60}px,${H * .56 + Math.min(W * .42, H * .72) * .5 - 20}px)` : `translate(${W * .5 - hi.offsetWidth / 2}px,${H * .68 + Math.min(W * .9, H * .42) * .5 - 40}px)`; }
+}
+
+/* ================= Scroll → beat ================= */
+const LEN = [.8,1.15,1,1,1.15,1.15,1.9,1.2,1,1], AT = []; let sum = 0; for (const l of LEN) { AT.push(sum); sum += l; }
+const inr = (n) => Math.round(n).toLocaleString('en-IN'), num = $('#num'), lab = $('#lab');
+const LAB = ['','active companies','of them listed','of companies are private','in net worth, the usual way across','in securities, since 5 November 2026',''];
+const SRC = ['','Ministry of Corporate Affairs, 30 November 2026.','Listed on BSE or NSE, about 5,900 in August 2026.','Share of active companies that are not listed on BSE or NSE.','SEBI’s rules for individuals. ₹3.75 crore of it must be in financial assets.','SEBI circular, 5 November 2026. An agency or fund manager still has to confirm it.','Hubbis, from eighteen ultra-wealthy clients at its 2026 India forum.'];
+let beat = -1, on = true, ys = null;
+function setBeat(b){
+  beat = b; stage.dataset.b = b; $$('[data-on]', stage).forEach(e => e.classList.toggle('on', e.dataset.on.split(' ').includes(String(b))));
+  const s = b === 8 ? 1 : b === 9 ? 2 : 0; [0,1,2].forEach(k => { const e = $('#s' + k); e.classList.toggle('on', k === s); e.classList.toggle('was', k < s); });
+  const off = b < 1 || b > 5; num.classList.toggle('off', off); lab.classList.toggle('off', off); if (LAB[b]) lab.textContent = LAB[b]; if (SRC[b]) $('#src').textContent = SRC[b];
+}
+function figures(b, t){
+  const e = RM.matches ? 1 : ez(cl(t / .6)); let s = num.textContent;
+  if (b === 1) s = inr(2223344 * e); if (b === 2) s = e < 1 ? inr(Math.exp(mix(Math.log(2223344), Math.log(5900), e))) : '5,900'; if (b === 3) s = (99.7 * e).toFixed(1) + '%'; if (b === 4) s = '₹7.5 crore'; if (b === 5) s = '₹' + (+(mix(7.5, 5, e)).toFixed(1)) + ' crore';
+  if (s !== num.textContent) num.textContent = s;
+  $('#phone').style.transform = `translateY(${b < 7 ? 140 : b > 7 ? 0 : (1 - (RM.matches ? 1 : ez(cl(t / .55)))) * 140}vh)`;
+}
+function frame(now){
+  requestAnimationFrame(frame); if (!on) return;
+  const y = cl(-story.getBoundingClientRect().top / H, 0, sum - .0001);
+  ys = ys === null || RM.matches || Math.abs(y - ys) > 2.5 ? y : Math.abs(y - ys) < .0004 ? y : mix(ys, y, .14);
+  let b = LEN.length - 1; while (AT[b] > ys) b--; const t = (ys - AT[b]) / LEN[b];
+  if (b !== beat) setBeat(b); figures(b, t); draw(b, t, RM.matches ? 0 : now / 1000);
+}
+
+/* ================= How close are you? (amounts in ₹ crore; SEBI thresholds for individuals, Dec 2026) ================= */
+const f = (c) => c >= 1 ? `₹${+c.toFixed(2)} Cr` : `₹${Math.round(c * 100)} L`;
+const inp = { sec: $('#sec'), nw: $('#nw'), inc: $('#inc') }, nri = $('#nri');
+const RT = [
+  { n: 'Securities', need: '₹5 Cr', at: (v) => [[v.sec, 5, 'more in securities']] },
+  { n: 'Net worth', need: '₹7.5 Cr, half of it financial', at: (v) => [[v.nw, 7.5, 'more in net worth'], [v.sec, 3.75, 'more in financial assets']] },
+  { n: 'Income', need: '₹2 Cr a year', at: (v) => [[v.inc, 2, 'more in yearly income']] },
+  { n: 'Income and net worth', need: '₹1 Cr a year and ₹5 Cr', at: (v) => [[v.inc, 1, 'more in yearly income'], [v.nw, 5, 'more in net worth'], [v.sec, 2.5, 'more in financial assets']] }
+];
+$('#rts').innerHTML = RT.map(r => `<div class="rt"><div><span>${r.n}</span><span>${r.need}</span></div><div class="tr"><i></i></div></div>`).join('');
+let status = '', share = true;
+function check(e){
+  if (e && e.target === inp.sec && +inp.nw.value < +inp.sec.value) inp.nw.value = inp.sec.value;
+  if (e && e.target === inp.nw && +inp.nw.value < +inp.sec.value) inp.sec.value = inp.nw.value;
+  const v = { sec: inp.sec.value / 10, nw: inp.nw.value / 10, inc: inp.inc.value / 20 };
+  for (const k in inp) { $('#o-' + k).textContent = f(v[k]) + (inp[k].value === inp[k].max ? '+' : ''); inp[k].style.setProperty('--p', inp[k].value / inp[k].max * 100 + '%'); inp[k].setAttribute('aria-valuetext', f(v[k])); }
+  const res = RT.map(r => { const q = r.at(v), p = q.map(([h, n]) => h / n), lo = Math.min(...p); return { p: lo, miss: q.filter(([h, n]) => h < n - 1e-9) }; });
+  let best = 0; res.forEach((r, i) => { if (r.p > res[best].p) best = i; }); const ok = res[best].p >= 1 - 1e-9 || nri.checked;
+  $$('#rts .rt').forEach((d, i) => { const p = res[i].p, done = p >= 1 - 1e-9; d.classList.toggle('ok', done); d.classList.toggle('best', !ok && i === best); $('i', d).style.setProperty('--x', done ? 78 + Math.min(18, 5 + (p - 1) * 12) : p * 76); });
+  $('#rts').classList.toggle('in', ok); $('#gate').classList.toggle('shut', !ok); $('#gateh').textContent = ok ? 'Should open to you too' : 'Opens once you’re across';
+  let head, sub;
+  if (nri.checked) { head = 'You’re across'; sub = 'SEBI treats people resident outside India as accredited. The fund records it when you invest.'; status = 'Accredited as a non-resident'; }
+  else if (ok) { head = 'You look across'; sub = `On ${best === 3 ? 'income and net worth together' : RT[best].n.toLowerCase() + ' alone'}. What’s left is having it confirmed, and your wealth manager can help with that.`; status = 'Likely to qualify'; }
+  else { const m = res[best].miss, g = m.map(([h, n, w]) => [n - h, w]); head = m.length === 1 ? `${f(g[0][0])} away` : 'Two steps away'; if (m.length > 2) head = 'Not there yet';
+    sub = m.length === 1 ? `${f(g[0][0])} ${g[0][1]} would take you over the line.` : `Your shortest route needs ${g.map(([a, w]) => `${f(a)} ${w}`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.`; status = m.length === 1 ? `About ${f(g[0][0])} from accreditation` : 'Not accredited yet'; }
+  if ($('#verdict').textContent !== head) $('#verdict').textContent = head; $('#vsub').textContent = sub;
+  $('#carryt').textContent = `We’ll note: ${status.charAt(0).toLowerCase() + status.slice(1)}.`;
+}
+Object.values(inp).forEach(i => i.addEventListener('input', check)); nri.addEventListener('change', check);
+$('#carryx').addEventListener('click', (e) => { share = !share; e.target.setAttribute('aria-pressed', !share); e.target.textContent = share ? 'Don’t share this' : 'Share this'; $('#carryt').style.textDecoration = share ? '' : 'line-through'; });
+
+/* ================= Request access ================= */
+async function send(d){ if (!ENDPOINT) return; const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page: 'hni', ...d }) }); if (!r.ok) throw new Error(r.status); }
+const WHEN = ['Weekday mornings','Weekday evenings','Weekends','Message me first'];
+function thanks(who, cc, no){
+  $$('.slot').forEach(s => {
+    s.innerHTML = `<div class="done" role="status"><h3>Thank you, <span class="w"></span>.</h3><p>Someone from Billions will reach you on <span class="no"></span>. When suits you for a first call?</p><div class="chips">${WHEN.map(a => `<button type="button" aria-pressed="false">${a}</button>`).join('')}</div>${ENDPOINT ? '' : '<small>Preview: this form isn’t connected yet, so nothing was saved.</small>'}</div>`;
+    $('.w', s).textContent = who.split(/\s+/)[0]; $('.no', s).textContent = `${cc} ${no.slice(0, 2)}${'•'.repeat(Math.max(0, no.length - 5))}${no.slice(-3)}`;
+    s.addEventListener('click', (e) => { const b = e.target.closest('.chips button'); if (!b) return; $$('.chips button').forEach(x => x.setAttribute('aria-pressed', x.textContent === b.textContent)); send({ phone: cc + no, call: b.textContent }).catch(() => {}); });
+    if (!RM.matches) s.firstElementChild.animate([{ transform: 'translateY(14px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 800, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  });
+  $('#carry').style.display = 'none';
+}
+$$('.slot form').forEach(m => m.addEventListener('submit', async (e) => {
+  e.preventDefault(); const nm = $('input[type=text]', m), ph = $('input[type=tel]', m), cc = $('select', m).value, no = ph.value.replace(/\D/g, ''), msg = m.nextElementSibling, okNo = cc === '+91' ? /^[6-9]\d{9}$/.test(no) : no.length >= 7 && no.length <= 12;
+  const bad = !nm.value.trim() ? [nm, 'Add your name so we know who to ask for.'] : !okNo ? [ph, cc === '+91' ? 'That needs to be a 10-digit Indian mobile number.' : 'Check that number, it looks too short or too long.'] : null;
+  [nm, ph].forEach(x => x.removeAttribute('aria-invalid')); if (bad) { msg.textContent = bad[1]; bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return; }
+  const b = $('button', m); b.disabled = true;
+  try { await send({ name: nm.value.trim(), phone: cc + no, status: share && m.closest('#access') ? status : null }); thanks(nm.value.trim(), cc, no); }
+  catch { b.disabled = false; msg.textContent = 'That didn’t go through. Try again in a moment.'; }
+}));
+
+/* ================= Start ================= */
+measure(); check();
+new IntersectionObserver(([e]) => { on = e.isIntersecting; }).observe(story);
+requestAnimationFrame(frame);
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 120); });
+}
+</script>
+</body>
+</html>
