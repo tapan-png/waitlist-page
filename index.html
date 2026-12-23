@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&text=%E2%82%B9&display=swap" rel="stylesheet">
 <style>
 /* One fixed palette in both themes: midnight, sapphire, porcelain, platinum, with chartreuse only as the highlight. */
-:root{color-scheme:light;--blue:#1b3a7a;--navy:#0b1326;--sky:#e4e8ef;--pale:#eef0f4;--porcelain:#f5f4f1;--plat:#c5cedd;--glow:#7fa3e0;--lime:#cbdb57;--soft:#565f73;--ease:cubic-bezier(.2,.8,.2,1);--pad:max(5vw,20px)}
+:root{color-scheme:light;--blue:#1b3a7a;--navy:#0b1326;--sky:#e4e8ef;--pale:#eef0f4;--porcelain:#f5f4f1;--plat:#c5cedd;--glow:#7fa3e0;--lime:#ccff00;--soft:#565f73;--ease:cubic-bezier(.2,.8,.2,1);--pad:max(5vw,20px)}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--porcelain);color:var(--navy);font:400 18px/1.5 'Instrument Sans',Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p{margin:0}
@@ -569,7 +569,7 @@ const ST = [
  { n:'Operator', a:'an', r:'₹10 L to ₹1 Cr', lo:10, hi:100, main:'#3f66b0', ink:'#274a8c', track:'#e8ecf4', hard:'Knowing what you own. Five funds can hold the same twenty stocks.' },
  { n:'Strategist', a:'a', r:'₹1 Cr to ₹8 Cr', lo:100, hi:800, main:'#3f8a72', ink:'#1f5c4a', track:'#e8efec', hard:'Choosing. PMS, private funds and global all get pitched to you at once.' },
  { n:'Insider', a:'an', r:'₹8 Cr to ₹20 Cr', lo:800, hi:2000, main:'#75599a', ink:'#503a70', track:'#edeaf2', hard:'Keeping up. Every deal has its own papers, calls and lock-in.' },
- { n:'Architect', a:'an', r:'Over ₹20 Cr', lo:2000, hi:5000, main:'#cbdb57', ink:'#cbdb57', track:'#0b1326', hard:'Coordinating. Family, tax and advisors all sit in different rooms.', dark:1 }
+ { n:'Architect', a:'an', r:'Over ₹20 Cr', lo:2000, hi:5000, main:'#ccff00', ink:'#ccff00', track:'#0b1326', hard:'Coordinating. Family, tax and advisors all sit in different rooms.', dark:1 }
 ];
 // name, icon, stage, what it is, who can, live on day one?
 const AS = [
@@ -602,7 +602,7 @@ function journey(){
   segs.forEach((e, k) => e.style.setProperty('--f', k < i ? 1 : k === i ? f : 0));
   if (i === cur) return;
   const was = cur; cur = i;
-  const P = { '--jt': S.track, '--jc': S.main, '--ji': S.ink, '--jx': S.dark ? '#f5f4f1' : '#0b1326', '--jb': S.dark ? '#cbdb57' : S.ink, '--jo': S.dark ? '#0b1326' : '#fff', '--jl': S.dark ? '#3a4869' : 'rgba(10,26,57,.2)', '--jm': S.dark ? '#aab6cc' : '#4d5a72', '--jp': S.dark ? '#17233f' : '#fff' };
+  const P = { '--jt': S.track, '--jc': S.main, '--ji': S.ink, '--jx': S.dark ? '#f5f4f1' : '#0b1326', '--jb': S.dark ? '#ccff00' : S.ink, '--jo': S.dark ? '#0b1326' : '#fff', '--jl': S.dark ? '#3a4869' : 'rgba(10,26,57,.2)', '--jm': S.dark ? '#aab6cc' : '#4d5a72', '--jp': S.dark ? '#17233f' : '#fff' };
   for (const k in P) J.style.setProperty(k, P[k]);
   $('#jname').textContent = S.n; $('#jrange').textContent = S.r; $('#jhard').textContent = S.hard; $('#jcta').textContent = `Join as ${S.a} ${S.n}`;
   $('#jn').textContent = `${AS.filter(a => a[2] <= i).length} of 12 in play`;
