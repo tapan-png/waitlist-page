@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1326">
+<title>Billions waitlist: one fund, nine times</title>
+<meta name="description" content="You might own one fund, nine times. Billions puts everything you own on one screen so you can see what’s really in there, and what’s missing. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&text=%E2%82%B9&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<script src="../versions.js"></script>
+</head>
+<body>
+<header class="nav"><b>BILLIONS</b><a class="t" href="#yours">Stack your own</a><a class="t" href="#questions">Questions</a><a class="btn" href="#join">Join the waitlist</a></header>
+<main>
+
+<!-- ================= Nine films on a lightbox ================= -->
+<style>
+#stage{color:#fff;background:radial-gradient(90% 90% at 72% 50%,#24458f,#12214a 55%,#0b1326 100%)}
+#box{position:absolute;inset:0;width:100%;height:100%}
+#hero{left:var(--pad);width:min(39%,600px);top:clamp(92px,16svh,170px)}
+#hero h1{font-size:clamp(46px,min(6.3vw,12svh),104px)}
+#hero .lead{margin:clamp(16px,2.6svh,28px) 0 clamp(18px,3svh,30px);max-width:26em}
+#tell{left:var(--pad);width:min(37%,560px);top:50%;transform:translateY(-52%)}
+#tell .says>div{align-self:center}
+#tell h2{font-size:clamp(40px,min(5.5vw,10svh),92px)}
+#tell p{margin-top:clamp(12px,2svh,22px)}
+#phwrap{position:absolute;z-index:2;right:15vw;top:50%;margin-top:-330px;transform:scale(var(--ps,1))}
+#note{right:var(--pad);bottom:14px;font-size:13px;color:var(--plat)}
+@media(max-width:900px){
+  #stage{background:radial-gradient(120% 60% at 50% 72%,#24458f,#12214a 60%,#0b1326 100%)}
+  #hero,#tell{width:auto;right:var(--pad);top:80px;transform:none}#tell .says>div{align-self:start}
+  #hero h1{font-size:clamp(40px,11.4vw,76px)}
+  #tell h2{font-size:clamp(34px,8.6vw,60px)}#tell p{font-size:17px;margin-top:10px}
+  #phwrap{right:auto;left:50%;margin:0 0 0 -160px;top:auto;bottom:calc(-660px*(1 - var(--ps,1)) - 60px);transform-origin:50% 0}
+  #note{display:none}}
+</style>
+<section id="story" aria-label="What nine mutual funds look like stacked together">
+<div id="stage" data-b="0">
+  <canvas id="box" aria-hidden="true"></canvas>
+  <div class="copy fade on" id="hero" data-on="0">
+    <h1>You might own one fund, nine times.</h1>
+    <p class="lead">Billions puts everything you own on one screen, so you can see what’s really in there, and what’s missing.</p>
+    <div class="slot" data-part="form" data-id="hero" data-note="Already with Infinyte or Dhan? You skip the queue."></div>
+  </div>
+  <div class="copy" id="tell"><div class="says">
+    <div class="fade" data-on="1"><h2>It feels spread out.</h2><p class="lead">Nine funds, nine managers, three apps. It looks like a lot of different things.</p></div>
+    <div class="fade" data-on="2"><h2>Hold them up to the light.</h2><p class="lead">Every square is a company. Stack all nine, and watch what shows through.</p></div>
+    <div class="fade" data-on="3"><h2>It’s the same ten companies.</h2><p class="lead">In this example they hold <span id="f-ten">38%</span> of the money. One bank sits in <span id="f-in">all nine</span> funds. Nobody decided that.</p></div>
+    <div class="fade" data-on="4"><h2>And it all sits in this corner.</h2><p class="lead">India is about 3.6% of the world’s stock market. The US is about half. None of the nine ever left home.</p></div>
+    <div class="fade" data-on="5"><h2>Billions shows you the gaps.</h2><p class="lead">US stocks for the half you’re missing. Startups, pre-IPO shares and private funds for the companies no exchange lists yet.</p></div>
+    <div class="fade" data-on="6"><h2>It checks the stack for you.</h2><p class="lead">Link your accounts once. Overlaps, idle cash and anything that needs a look come to your home screen.</p></div>
+    <div class="fade" data-on="7"><h2>Then helps you fix it.</h2><p class="lead">Talk it through with a person, and invest in what’s missing without opening a fourth app.</p></div>
+  </div></div>
+  <div id="phwrap"></div>
+  <p class="copy fade" id="note" data-on="0 1 2 3 4 5">Sample portfolio. Market sizes: Motilal Oswal, November 2026.</p>
+</div>
+</section>
+
+<!-- ================= Stack your own ================= -->
+<style>
+#yours{background:var(--porcelain)}
+.yo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,84px);margin-top:clamp(36px,4vw,60px);align-items:start}
+#pick{display:flex;flex-wrap:wrap;gap:8px}
+#pick button{border:0;background:#fff;box-shadow:inset 0 0 0 1.5px rgba(11,19,38,.2);border-radius:6px;min-height:48px;padding:0 16px;font-size:17px;font-weight:500}
+#pick button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:none}
+#find{margin-top:32px;font-size:clamp(28px,3vw,46px);font-weight:500;letter-spacing:-.033em;line-height:1.07;text-wrap:balance}
+#find+p{margin-top:12px;font-size:18px}
+.lbx{background:var(--navy);border-radius:14px;padding:clamp(10px,1.2vw,18px)}
+.lt{position:relative;height:clamp(300px,33vw,430px);border-radius:7px;background:#fdfdfb;box-shadow:0 0 70px rgba(127,163,224,.5);overflow:hidden}
+.fm{position:absolute;inset:5% 3.5%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6%;border-radius:6px;background:rgba(127,163,224,.1);box-shadow:inset 0 0 0 1px rgba(27,58,122,.24);mix-blend-mode:multiply;padding:2.4%;transform:rotate(var(--r));animation:fin .55s var(--ease)}
+@keyframes fin{from{transform:translateY(-40px) rotate(calc(var(--r)*4));opacity:0}}
+.fm i{border-radius:3px;background:rgba(27,58,122,var(--a))}
+.ck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.6%;padding:14px 5% 4px;color:#fff;font-size:15px;line-height:1.25}
+.ck b{display:block;font-size:clamp(20px,2vw,30px);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ck .no b{color:var(--lime)}
+@media(max-width:820px){.yo{display:flex;flex-direction:column;align-items:stretch;gap:0}.yo>div:first-child{display:contents}#pick{order:1}.lbx{order:2;margin-top:24px}#find{order:3;margin-top:28px}#find2{order:4}.yo .btn{order:5;align-self:flex-start}.ck{font-size:13px;padding:12px 4% 4px}.lt{height:280px}}
+</style>
+<section class="band" id="yours"><div class="wrap">
+  <h2>Stack your own</h2>
+  <p class="lead" style="margin-top:16px">Tap the kinds of funds you hold. Darker means more of them are buying from the same place.</p>
+  <div class="yo">
+    <div><div id="pick" role="group" aria-label="Funds you hold"></div><p id="find" aria-live="polite"></p><p id="find2"></p><a class="btn" href="#join" style="margin-top:26px">See my real stack</a></div>
+    <div class="lbx"><div class="lt" id="lt" aria-hidden="true"></div><div class="ck" id="ck"></div></div>
+  </div>
+  <p class="fine">Based on what SEBI’s fund categories require or allow, as of February 2026. Your funds’ real holdings will differ, and those are what the app looks at.</p>
+</div></section>
+
+<!-- ================= The gaps, drawn as a map ================= -->
+<style>
+#gaps{background:var(--navy);color:#fff}#gaps .fine{color:#aab6cc}
+.tm{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:6px;margin-top:clamp(40px,5vw,72px)}
+.tm>div{border-radius:6px;padding:clamp(20px,2.2vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(210px,19vw,280px)}
+.tm h3{font-size:clamp(28px,3.4vw,54px);letter-spacing:-.034em;line-height:1.02}
+.tm>div+div h3{font-size:clamp(26px,2.4vw,38px)}
+.tm p{font-size:17px;line-height:1.42;max-width:28em}.tm p b{font-weight:600;display:block;margin-top:8px}
+.tm .a{grid-row:span 2;background:var(--blue);color:#fff}.tm .b{background:#2b56ab;color:#fff}
+.tm .cc{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;min-height:0}
+.tm .cc>div{border-radius:6px;padding:clamp(18px,1.8vw,26px);display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:clamp(210px,19vw,280px)}
+.tm .cc h3{font-size:clamp(23px,1.9vw,30px)}.tm .cc p{font-size:16px}
+.tm .c{background:#b9c7de;color:var(--navy)}.tm .d{box-shadow:inset 0 0 0 1.5px var(--plat)}
+@media(max-width:820px){.tm{grid-template-columns:1fr}.tm .a{min-height:300px}}
+@media(max-width:480px){.tm .cc{grid-template-columns:1fr}.tm .cc>div,.tm .b{min-height:200px}}
+</style>
+<section class="band" id="gaps"><div class="wrap">
+  <h2>What fills the empty parts</h2>
+  <div class="tm">
+    <div class="a"><h3>US stocks and ETFs</h3><p>About half the world’s stock market, in dollars, next to everything Indian.<b>From day one. Needs a demat.</b></p></div>
+    <div class="b"><h3>Startups, pre-IPO and private funds</h3><p>Companies no fund on your list can hold.<b>Mostly for accredited investors</b></p></div>
+    <div class="cc"><div class="c"><h3>PMS</h3><p>Fewer stocks, chosen for you and held in your name.<b>From ₹50 lakh</b></p></div><div class="d"><h3>Stock baskets</h3><p>One idea at a time, so you know why you own it.<b>After launch</b></p></div></div>
+  </div>
+  <p class="fine">SEBI minimums as of December 2026. Private market products are offered privately, to eligible investors.</p>
+</div></section>
+
+<div data-part="trust"></div>
+<div data-part="questions"></div>
+<div data-part="join" data-title="See what you really own."></div>
+</main>
+<div data-part="sheet"></div>
+<div data-part="footer"></div>
+
+<script src="../base.js"></script>
+<script>
+{
+join({ question: 'What should we check first?', answers: ['Funds that overlap','Cash sitting idle','What I’m missing','Everything in one place','Fees I’m paying'], said: (a) => `First thing we’ll look at: ${a[0].toLowerCase() + a.slice(1).replace('What i’m', 'What I’m')}.` });
+
+/* ================= The sample: 48 large companies, nine funds, ₹84 L. Every figure on the page is added up from here. ================= */
+const NAMES = ['Private bank','Oil and retail','Bank','Telecom','IT services','Builder','Bank','Lender','Tobacco','Cars'], N = 48, r0 = rand(41);
+const CAP = Array.from({ length: N }, (_, i) => i < 10 ? [9.4,8.2,6.8,5.4,5,4.3,3.9,3.4,3.1,2.8][i] : 2.5 * .965 ** (i - 10) * (.88 + r0() * .24));
+const FUNDS = [['Large cap',14,.86],['Flexi cap',16,.74],['Nifty 50 index',10,.99],['Tax saver',9,.7],['Focused',8,.8],['Large and mid',9,.52],['Value',6,.66],['Multi cap',7,.42],['Dividend yield',5,.72]]; // name, ₹ lakh, share in these 48
+const HOLDS = FUNDS.map(([n, , part], f) => { const w = CAP.map((c, i) => n === 'Nifty 50 index' ? c : r0() < (i === 0 ? 1 : i < 10 ? .84 : .42) ? c * (.55 + r0() * .95) : 0), s = w.reduce((a, b) => a + b); return w.map(v => v / s * part); });
+const RUP = CAP.map((_, i) => FUNDS.reduce((a, [, amt], f) => a + amt * HOLDS[f][i], 0)), COUNT = CAP.map((_, i) => HOLDS.filter(h => h[i] > 0).length);
+const TOP = RUP.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 10).map(x => x[1]), ALL = FUNDS.reduce((a, f) => a + f[1], 0);
+$('#f-ten').textContent = Math.round(TOP.reduce((a, i) => a + RUP[i], 0) / ALL * 100) + '%'; $('#f-in').textContent = COUNT[0] === 9 ? 'all nine' : COUNT[0] + ' of the nine';
+
+/* A treemap: area = size. Returns [x, y, w, h] inside the given box. */
+function tree(vals, x, y, w, h){
+  const out = [], sum = vals.reduce((a, b) => a + b); let list = vals.map((v, i) => [v / sum * w * h, i]);
+  while (list.length) {
+    const s = Math.min(w, h); let row = [], best = Infinity, n = 0, a = 0;
+    while (n < list.length) { const t = a + list[n][0], big = Math.max(...row.map(q => q[0]), list[n][0]), small = Math.min(...row.map(q => q[0]), list[n][0]), k = Math.max(s * s * big / (t * t), t * t / (s * s * small)); if (k > best) break; best = k; a = t; row.push(list[n]); n++; }
+    const d = a / s; let o = 0; row.forEach(([v, i]) => { const l = v / d; out[i] = w >= h ? [x, y + o, d, l] : [x + o, y, l, d]; o += l; });
+    if (w >= h) { x += d; w -= d; } else { y += d; h -= d; } list = list.slice(n);
+  }
+  return out;
+}
+const FA = 1.12, CELL = tree(CAP, .045, .125, .91, .95); // a film is 1 wide and 1.12 tall; the map sits under its label strip
+const QF = "'Instrument Sans',Inter,sans-serif";
+const rr = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+const make = (deep) => FUNDS.map(([name], f) => { const o = document.createElement('canvas'), Z = 760; o.width = Z; o.height = Z * FA; const g = o.getContext('2d'); g.scale(Z, Z);
+  rr(g, .004, .004, .992, FA - .008, .026); g.fillStyle = 'rgba(148,176,226,.2)'; g.fill(); g.strokeStyle = 'rgba(27,58,122,.5)'; g.lineWidth = .005; g.stroke();
+  g.fillStyle = 'rgba(27,58,122,.2)'; g.fillRect(.004, .004, .992, .096);
+  g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(.935, .052, .02, 0, 7); g.fill(); g.globalCompositeOperation = 'source-over';
+  CELL.forEach(([x, y, w, h], i) => { g.strokeStyle = 'rgba(27,58,122,.12)'; g.lineWidth = .002; g.strokeRect(x, y, w, h); if (!HOLDS[f][i]) return; g.fillStyle = `rgba(27,58,122,${deep ? .34 + Math.min(.4, HOLDS[f][i] * 3.4) : .11 + Math.min(.13, HOLDS[f][i] * 1.3)})`; g.fillRect(x + .004, y + .004, w - .008, h - .008); });
+  return o; });
+const film = make(false), bold = make(true); // darker for a film on its own, lighter so that nine of them add up
+const stack = document.createElement('canvas'); { stack.width = 760; stack.height = 760 * FA; const g = stack.getContext('2d'); g.fillStyle = '#fdfdfb'; g.fillRect(0, 0, 760, 760 * FA); g.globalCompositeOperation = 'multiply'; film.forEach(f => g.drawImage(f, 0, 0)); }
+
+/* The world's stock market as one sheet. India's patch is 3.6% of the area; the US is 50.4%. */
+const IND = .036, USA = .504, wr = rand(9), pieces = (n, p) => Array.from({ length: n }, (_, i) => p ** i * (.8 + wr() * .4));
+let WORLD, P0, P1, I, G, fs, dpr = 1, S;
+const cv = $('#box'), cx = cv.getContext('2d'), show = phone($('#phwrap'), ['overlap', 'global']);
+const TILT = [-.035,.02,-.012,.028,-.02,.035,-.03,.015,-.018], LEN = [.8, 1.4, 1.75, 1.6, 1.8, 1.55, 1.5, 1.4];
+function layout(S){
+  dpr = Math.min(2, devicePixelRatio || 1); cv.width = S.W * dpr; cv.height = S.H * dpr;
+  $('#phwrap').style.setProperty('--ps', S.wide ? cl(S.H * .8 / 660, .6, 1.12) : cl(Math.min(S.W * .74 / 320, (S.V - 300) / 560), .6, 1));
+  const hs = $('#hero .slot'), hy = $('#hero').offsetTop + hs.offsetTop + hs.offsetHeight + 20;
+  P1 = S.wide ? [S.W * .475, Math.max(92, S.V * .12), S.W * .475, S.V * .79 - Math.max(0, 92 - S.V * .12)] : [12, Math.max(S.V * .4, 290), S.W - 24, S.H - Math.max(S.V * .4, 290) + 20];
+  P0 = S.wide ? P1 : [12, hy, S.W - 24, S.H - hy + 20];
+  const vis = (P) => S.wide ? P[3] : S.V - P[1] - 12; I = (P) => { const m = S.wide ? 22 : 12; return [P[0] + m, P[1] + m, P[2] - m * 2, vis(P) - m * (S.wide ? 2 : 1.4)]; };
+  const i = I(P1), pw = Math.sqrt(IND * i[2] * i[3] / FA), ph = pw * FA, right = i[2] * (1 - USA), low = ph;
+  fs = Math.min(i[2] * .97, i[3] * .97 / FA);
+  WORLD = { pw, us: tree(pieces(46, .93), i[0], i[1], i[2] * USA, i[3]), rest: [...tree(pieces(40, .93), i[0] + i[2] * USA, i[1], right, i[3] - low), ...tree(pieces(12, .88), i[0] + i[2] * USA, i[1] + i[3] - low, right - pw, low)], c: [i[0] + i[2] - pw / 2, i[1] + i[3] - ph / 2] };
+}
+const text = (t, x, y, px, w = 500, col = '#0b1326') => { cx.font = `${w} ${px}px ${QF}`; cx.fillStyle = col; cx.fillText(t, x, y); };
+function draw(b, d, S){
+  const R = RM.matches, W = S.W, H = S.H, up = b < 6 ? 0 : b === 6 ? (R ? 1 : ez(cl(d / .55))) : 1;
+  const open = S.wide ? 1 : b === 0 ? 0 : b === 1 ? (R ? 1 : ez(cl(d / .4))) : 1, P = P0.map((v, i) => mix(v, P1[i], open)), i1 = I(P1), i = I(P);
+  const s = b < 2 ? 0 : b === 2 ? (R ? 1 : cl(d / 1.05)) : 1, hl = b < 3 ? 0 : b === 3 ? (R ? 1 : cl((d - .05) / .4)) : b === 4 ? (R ? 0 : 1 - cl(d / .2)) : 0, z = b < 4 ? 0 : b === 4 ? (R ? 1 : ez(cl((d - .08) / .85))) : 1, gp = b < 5 ? 0 : b === 5 ? (R ? 1 : ez(cl(d / .5))) : 1;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); if (up >= 1) return; cx.save(); cx.globalAlpha = 1 - up; cx.translate(0, -up * H * .12);
+  // the lightbox
+  cx.save(); cx.shadowColor = 'rgba(150,186,255,.75)'; cx.shadowBlur = 90 * dpr; rr(cx, ...P, 12); cx.fillStyle = '#fdfdfb'; cx.fill(); cx.restore();
+  rr(cx, P[0] - 9, P[1] - 9, P[2] + 18, P[3] + 18, 19); cx.strokeStyle = '#0b1326'; cx.lineWidth = 16; cx.stroke(); rr(cx, P[0] - 16, P[1] - 16, P[2] + 32, P[3] + 32, 25); cx.strokeStyle = 'rgba(197,206,221,.4)'; cx.lineWidth = 1; cx.stroke();
+  cx.save(); rr(cx, ...P, 12); cx.clip();
+  const g = cx.createRadialGradient(P[0] + P[2] / 2, P[1] + P[3] / 2, 0, P[0] + P[2] / 2, P[1] + P[3] / 2, Math.max(P[2], P[3]) * .75); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#e3ebf8'); cx.fillStyle = g; cx.fillRect(...P);
+  const mid = [i1[0] + i1[2] / 2, i1[1] + i1[3] / 2];
+  if (b < 4 && z === 0) {
+    const gap = S.wide ? 14 : 8, rows = 3, gw = Math.min((i[2] - gap * 2) / 3, S.wide || open > .5 ? (i1[3] - gap * 2) / 3 / FA : 1e9), ox = i[0] + (i[2] - gw * 3 - gap * 2) / 2, oy = S.wide || open > .5 ? i[1] + ((S.wide ? i[3] : i1[3]) - gw * FA * 3 - gap * 2) / 2 * open : i[1];
+    cx.globalCompositeOperation = 'multiply';
+    if (s >= 1) { cx.globalAlpha = (1 - up); cx.drawImage(stack, mid[0] - fs / 2, mid[1] - fs * FA / 2, fs, fs * FA); }
+    else film.forEach((f, n) => { const e = ez(cl(s * 1.5 - (8 - n) * .06)), c = n % 3, r = n / 3 | 0, w = mix(gw, fs, e), x = mix(ox + c * (gw + gap) + gw / 2, mid[0], e), y = mix(oy + r * (gw * FA + gap) + gw * FA / 2, mid[1], e) - Math.sin(Math.PI * e) * 18; cx.save(); cx.translate(x, y); cx.rotate(TILT[n] * (1 - e) * (S.wide ? 1 : .6)); const m = cl(e * 1.6); if (m < 1) { cx.globalAlpha = 1 - m; cx.drawImage(bold[n], -w / 2, -w * FA / 2, w, w * FA); } if (m > 0) { cx.globalAlpha = m; cx.drawImage(f, -w / 2, -w * FA / 2, w, w * FA); } const la = 1 - cl(e * 3); if (la > 0) { cx.globalAlpha = la; const px = Math.max(11.5, gw * .066); text(FUNDS[n][0], -w / 2 + w * .045, -w * FA / 2 + w * .05 + px * .36, px, 600); } cx.restore(); });
+    cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1 - up;
+  } else {
+    // zoom out: India's stack keeps its true size against the world
+    const k = fs * (WORLD.pw / fs) ** z, q = (k - fs) / (WORLD.pw - fs || 1), sc = k / WORLD.pw, cxy = [mix(mid[0], WORLD.c[0], q), mix(mid[1], WORLD.c[1], q)];
+    cx.save(); const shr = mix(1, .74, gp); cx.translate(i1[0] + i1[2] / 2, i1[1]); cx.scale(shr, shr); cx.translate(-i1[0] - i1[2] / 2, -i1[1]);
+    cx.save(); cx.translate(...cxy); cx.scale(sc, sc); cx.translate(-WORLD.c[0], -WORLD.c[1]); const va = cl(z * 2.4);
+    const cells = (L, col) => { cx.fillStyle = col; L.forEach(([x, y, w, h]) => cx.fillRect(x + .7, y + .7, w - 1.4, h - 1.4)); };
+    cx.globalAlpha = va * (1 - up); const us = gp > 0 ? `rgb(${mix(197, 204, gp)},${mix(210, 255, gp)},${mix(233, 0, gp)})` : '#c5d2e9'; cells(WORLD.us, us); cells(WORLD.rest, '#dde5f2');
+    cx.globalAlpha = 1 - up; cx.drawImage(stack, WORLD.c[0] - WORLD.pw / 2, WORLD.c[1] - WORLD.pw * FA / 2, WORLD.pw, WORLD.pw * FA); cx.lineWidth = 2 / sc; cx.strokeStyle = '#0b1326'; cx.globalAlpha = va; cx.strokeRect(WORLD.c[0] - WORLD.pw / 2, WORLD.c[1] - WORLD.pw * FA / 2, WORLD.pw, WORLD.pw * FA);
+    cx.restore();
+    const ta = cl((z - .82) / .18); if (ta > 0) { cx.globalAlpha = ta * (1 - up); const f = S.wide ? 26 : 19, sm = S.wide ? 18 : 14, x0 = i1[0] + (S.wide ? 18 : 11), y0 = i1[1] + (S.wide ? 40 : 28);
+      const f2 = f / shr, tag = (lines, x, y, al) => { cx.textAlign = al || 'left'; lines.forEach(([t, px0, w], n) => { const px = px0 / shr, f = f2; cx.font = `${w} ${px}px ${QF}`; const tw = cx.measureText(t).width, bx = al === 'right' ? x - tw : x; cx.fillStyle = 'rgba(253,253,251,.9)'; if (gp < .5 || al) cx.fillRect(bx - 6, y + n * f * 1.14 - px * .92, tw + 12, px * 1.28); text(t, x, y + n * f * 1.14, px, w); }); cx.textAlign = 'left'; };
+      tag(gp > .5 ? [['US stocks', f, 600], [S.wide ? 'and ETFs, from day one' : 'From day one', sm, 500]] : [['United States', f, 600], ['About half', sm, 500]], x0, y0);
+      if (S.wide || gp < .5) tag([['Everyone else', S.wide ? 20 : 15, 500]], i1[0] + i1[2] * USA + (S.wide ? 18 : 10), y0);
+      tag([['Your nine funds', S.wide ? 20 : 15, 600], ['India, 3.6%', S.wide ? 17 : 14, 500]], i1[0] + i1[2] - WORLD.pw - 14, i1[1] + i1[3] - (S.wide ? 44 : 32), 'right'); }
+    cx.restore();
+    if (gp > 0) { const y = i1[1] + i1[3] * .77, h = i1[3] * .23, x = i1[0] + i1[2] * .13, w = i1[2] * .74; cx.globalAlpha = gp * (1 - up); cx.fillStyle = 'rgba(204,255,0,.24)'; rr(cx, x, y, w, h, 5); cx.fill(); cx.setLineDash([9, 7]); cx.lineWidth = 2; cx.strokeStyle = '#0b1326'; cx.stroke(); cx.setLineDash([]); const f = S.wide ? 22 : 15.5; text('Not on any exchange', x + (S.wide ? 20 : 12), y + f * 1.7, f, 600); text(S.wide ? 'Startups, pre-IPO shares, private funds' : 'Startups, pre-IPO, private funds', x + (S.wide ? 20 : 12), y + f * 3, S.wide ? 18 : 14, 500); }
+  }
+  if (s >= 1 && z < .3) { cx.globalAlpha = (1 - z / .3) * (1 - up); const px = S.wide ? 19 : 14; text('All nine, stacked', mid[0] - fs * .455, mid[1] - fs * FA / 2 + fs * .052 + px * .34, px, 600, '#fff'); }
+  // the ten that show through
+  if (hl > 0) { const X = mid[0] - fs / 2, Y = mid[1] - fs * FA / 2; cx.globalAlpha = hl * .5 * (1 - up); cx.fillStyle = '#fdfdfb'; cx.fillRect(X + fs * .006, Y + fs * .102, fs * .988, fs * (FA - .11));
+    TOP.forEach((n, k) => { const [x, y, w, h] = CELL[n], a = cl(hl * 1.9 - k * .1), bw = w * fs - 5, bh = h * fs - 5, bx = X + x * fs + 2.5, by = Y + y * fs + 2.5; if (a <= 0) return; cx.globalAlpha = a; cx.fillStyle = '#ccff00'; cx.fillRect(bx, by, bw, bh); cx.lineWidth = 1.5; cx.strokeStyle = '#0b1326'; cx.strokeRect(bx, by, bw, bh);
+      const px = cl(Math.min(bw / 7.6, bh / 3), 11.5, 24), nm = (NAMES[n] || 'Company').split(' '), L = []; cx.font = `600 ${px}px ${QF}`; nm.forEach(t => { const j = L.length ? L[L.length - 1] + ' ' + t : t; if (L.length && cx.measureText(j).width < bw - 14) L[L.length - 1] = j; else L.push(t); }); if (bh > px * (L.length + .7)) { L.forEach((t, q) => text(t, bx + 8, by + px * 1.15 + q * px * 1.08 + 2, px, 600)); if (bh > px * (L.length + 2)) text(`₹${RUP[n].toFixed(1)} L`, bx + 8, by + px * 1.15 + L.length * px * 1.1 + 2, px * .94, 400); } }); }
+  cx.restore(); cx.restore();
+}
+S = pinned({ len: LEN, measure: layout, beat(b){ show(b === 7 ? 1 : 0); }, frame(b, d, t, T, S){ draw(b, d, S); const up = b < 6 ? 0 : b === 6 ? (RM.matches ? 1 : ez(cl(d / .55))) : 1; $('#phwrap').style.translate = `0 ${(1 - up) * 140}vh`; } });
+
+/* ================= Stack your own: what each SEBI category must buy (2) or may buy (1) ================= */
+const WHERE = ['Largest 100','Next 150','Smaller','Outside India','Not listed'];
+const KIND = [['Large cap',2,1,1,0,0],['Index fund, Nifty 50',2,0,0,0,0],['Flexi cap',1,1,1,0,0],['Tax saver (ELSS)',1,1,1,0,0],['Large and mid cap',2,2,1,0,0],['Mid cap',1,2,1,0,0],['Small cap',1,1,2,0,0],['Multi cap',2,2,2,0,0],['Focused',1,1,1,0,0],['Value',1,1,1,0,0],['US or global fund',0,0,0,2,0]], mine = new Set([0, 1, 2, 3, 5]);
+$('#pick').innerHTML = KIND.map(([n], i) => `<button type="button" id="k-${i}" aria-pressed="${mine.has(i)}">${n}</button>`).join('');
+function yours(){
+  const box = $('#lt'); $$('.fm', box).forEach(e => { if (!mine.has(+e.dataset.i)) e.remove(); });
+  KIND.forEach(([, ...w], i) => { if (!mine.has(i) || $(`[data-i="${i}"]`, box)) return; const e = document.createElement('div'); e.className = 'fm'; e.dataset.i = i; e.style.setProperty('--r', `${(rand(i + 5)() - .5) * 2.4}deg`); e.innerHTML = w.map(v => `<i style="--a:${[0, .13, .3][v]}"></i>`).join(''); box.append(e); });
+  const n = mine.size, hit = WHERE.map((_, c) => KIND.filter((k, i) => mine.has(i) && k[c + 1]).length);
+  $('#ck').innerHTML = WHERE.map((w, c) => `<div class="${hit[c] ? '' : 'no'}"><b>${hit[c]}<span class="sr"> funds</span></b>${w}</div>`).join('');
+  $('#find').textContent = !n ? 'Nothing on the lightbox.' : hit[0] > 1 ? `${hit[0] === n ? `All ${n}` : `${hit[0]} of your ${n}`} can buy from the same 100 companies.` : hit[0] === 1 ? 'Only one of them buys the largest 100.' : 'None of them buys India’s largest 100.';
+  $('#find2').textContent = !n ? 'Tap a fund type to add its film.' : !hit[3] ? 'None is built to leave India, and none can take you into a startup or a private fund.' : 'At least one leaves India. None can take you into a startup or a private fund.';
+}
+$('#pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.id.slice(2); mine.has(i) ? mine.delete(i) : mine.add(i); b.setAttribute('aria-pressed', mine.has(i)); yours(); });
+yours();
+}
+</script>
+</body>
+</html>

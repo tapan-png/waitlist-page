@@ -30,6 +30,7 @@ button{cursor:pointer}
 .btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
+<script src="versions.js"></script>
 </head>
 <body>
 
@@ -441,8 +442,8 @@ footer .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 60
 <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
 <script>
 {
-/* ---------- To go live: put your sign-up URL here. Empty = preview, nothing is saved. ---------- */
-const ENDPOINT = '';
+/* The sign-up URL is set once for every version, in versions.js. Empty = preview, nothing is saved. */
+const ENDPOINT = window.BILLIONS?.endpoint || '';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
@@ -676,7 +677,7 @@ names.forEach(b => b.addEventListener('click', () => { moved = true; const to = 
 tiles.forEach((t, k) => t.addEventListener('click', () => { pick = k; info(); }));
 
 /* ================= Waitlist ================= */
-async function send(data){ if (!ENDPOINT) return; const r = await fetch(ENDPOINT, { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ page:'henry', ...data }) }); if (!r.ok) throw new Error(r.status); }
+async function send(data){ if (!ENDPOINT) return; const r = await fetch(ENDPOINT, { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ page:'henry', version:'v1', ...data }) }); if (!r.ok) throw new Error(r.status); }
 const ASK = ['Too many apps','Not sure what overlaps','Choosing PMS or funds','Tax and paperwork','Nobody to ask'];
 function thanks(name, cc, no, said){
   $$('.slot').forEach(s => {

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1326">
+<title>Billions waitlist: the night shift</title>
+<meta name="description" content="You’re up at 6:40. Your money isn’t. Billions puts everything you own in one app and helps the idle part find work. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&text=%E2%82%B9&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../base.css">
+<script src="../versions.js"></script>
+</head>
+<body>
+<header class="nav"><b>BILLIONS</b><a class="t" href="#roster">Your roster</a><a class="t" href="#questions">Questions</a><a class="btn" href="#join">Join the waitlist</a></header>
+<main>
+
+<!-- ================= One day and one night on the tower ================= -->
+<style>
+#stage{color:#fff;background:#0b1326;transition:color .35s ease}
+#stage.day{color:var(--navy)}
+#city{position:absolute;inset:0;width:100%;height:100%}
+#hero{left:var(--pad);width:min(46%,680px);top:clamp(96px,17svh,180px)}
+#hero h1{font-size:clamp(52px,min(8vw,14svh),132px)}
+#hero .lead{margin:clamp(16px,2.6svh,28px) 0 clamp(18px,3svh,30px)}
+#tell{left:var(--pad);width:min(40%,560px);top:clamp(96px,20svh,210px)}
+#tell h2{font-size:clamp(40px,min(5.6vw,10svh),92px)}
+#tell p{margin-top:clamp(12px,2svh,22px)}
+#clock{left:var(--pad);bottom:clamp(20px,5svh,56px);font-size:clamp(60px,9vw,150px);font-weight:500;letter-spacing:-.045em;line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+#clock small{font-size:.34em;letter-spacing:-.02em;margin-left:.18em;font-weight:500}
+.lb{position:absolute;left:0;top:0;z-index:2;width:max-content;max-width:190px;padding:8px 12px;border-radius:5px;background:var(--porcelain);color:var(--navy);font-size:15px;font-weight:600;line-height:1.25;opacity:0;transition:opacity .3s}
+.lb::before{content:"";position:absolute;right:100%;top:50%;width:14px;height:1.5px;background:var(--porcelain)}
+.day .lb{background:var(--navy);color:#fff}.day .lb::before{background:var(--navy)}
+.lb span{display:block;font-weight:400;font-size:14px}
+.lb.on{opacity:1}
+#phwrap{position:absolute;z-index:2;right:15vw;top:50%;margin-top:-330px;width:320px;height:660px;transform:scale(var(--ps,1))}
+#note{right:var(--pad);bottom:16px;font-size:13px}
+@media(min-width:901px) and (max-height:840px){#stage[data-b="0"] #clock{opacity:0}}
+@media(max-width:900px){
+  #hero,#tell{width:auto;right:var(--pad);top:84px}
+  #hero h1{font-size:clamp(46px,12.6vw,84px)}
+  #tell{top:78px}#tell h2{font-size:clamp(34px,8.6vw,60px);margin-top:4px}#tell p{font-size:17px;margin-top:10px}
+  #clock{top:80px;bottom:auto;font-size:30px;letter-spacing:-.03em;font-weight:600}#clock small{font-size:.62em}
+  #tell .says{padding-top:40px}
+  #stage[data-b="0"] #clock{opacity:0}
+  .lb{font-size:14px;max-width:140px;padding:7px 10px}.lb span{font-size:13px}
+  #phwrap{right:auto;left:50%;margin:0 0 0 -160px;top:auto;bottom:calc(-660px*(1 - var(--ps,1)) - 60px);transform-origin:50% 0}
+  #note{display:none}}
+</style>
+<section id="story" aria-label="A day and a night in the life of your money">
+<div id="stage" data-b="0">
+  <canvas id="city" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="copy fade on" id="hero" data-on="0">
+    <h1>You’re up.<br>Your money<br>isn’t.</h1>
+    <p class="lead">Billions puts everything you own in one app, finds what’s sitting idle, and helps you put it to work.</p>
+    <div class="slot" data-part="form" data-id="hero" data-note="Already with Infinyte or Dhan? You skip the queue."></div>
+  </div>
+  <div class="copy" id="clock" aria-hidden="true">6:40<small>am</small></div>
+  <div class="copy" id="tell"><div class="says">
+    <div class="fade" data-on="1"><h2>Some of it clocks in at 9:15.</h2><p class="lead">Your funds and Indian stocks work market hours. Six hours and fifteen minutes, five days a week.</p></div>
+    <div class="fade" data-on="2"><h2>By 3:30 it has gone home.</h2><p class="lead">You still have four calls left. And the money in savings never came in at all.</p></div>
+    <div class="fade" data-on="3"><h2>At eight, New York opens.</h2><p class="lead">US stocks take the evening shift while you’re at dinner, in the same app as your Indian ones.</p></div>
+    <div class="fade" data-on="4"><h2>The top floors don’t own a clock.</h2><p class="lead">Startups and private funds are built over years. Nobody up there cares what the market did today.</p></div>
+    <div class="fade" data-on="5"><h2>Now you can sleep.</h2><p class="lead">New York is busy, the startups are building, and the savings found a shift too. None of it needed you to stay up.</p></div>
+    <div class="fade" data-on="6"><h2>Good morning.</h2><p class="lead">Billions shows you what’s working, what’s idle and what needs you. One screen, before the first call.</p></div>
+    <div class="fade" data-on="7"><h2>Then give the idle part a job.</h2><p class="lead">PMS, US stocks, stock baskets and private markets, with a person to talk it through before you move anything.</p></div>
+  </div></div>
+  <div id="phwrap"></div>
+  <p class="copy fade" id="note" data-on="6 7">Sample portfolio</p>
+</div>
+</section>
+
+<!-- ================= Roster ================= -->
+<style>
+#roster{background:var(--porcelain)}
+.ro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);margin-top:clamp(40px,5vw,72px);align-items:start}
+#own{display:flex;flex-wrap:wrap;gap:8px}
+#own button{border:0;background:none;box-shadow:inset 0 0 0 1.5px rgba(11,19,38,.28);border-radius:6px;min-height:48px;padding:0 16px;font-size:17px;font-weight:500}
+#own button[aria-pressed=true]{background:var(--navy);box-shadow:none;color:#fff}
+#cover{margin-top:32px;font-size:clamp(24px,2.3vw,34px);font-weight:500;letter-spacing:-.025em;line-height:1.16;text-wrap:balance}
+#cover+p{margin-top:12px;font-size:17px;color:#3b455c;max-width:28em}
+.rota{position:relative;border-top:1.5px solid var(--navy);padding-top:10px}
+.hrs{display:grid;grid-template-columns:repeat(6,1fr);font-size:14px;color:var(--soft);margin-left:var(--lw);--x:0}
+.rota{--lw:150px}
+.rr{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;min-height:52px;border-bottom:1px solid rgba(11,19,38,.14);font-weight:500;font-size:17px;animation:rin .5s var(--ease)}
+@keyframes rin{from{opacity:0;transform:translateX(-10px)}}
+.rr>div{position:relative;height:30px;background:linear-gradient(90deg,rgba(11,19,38,.12) 1px,transparent 1px) 0 0/16.6667% 100%}
+.rr i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--blue);color:#fff;font-style:normal;font-weight:500;font-size:14px;display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden}
+.rr i.us{background:var(--navy)}.rr i.all{background:var(--lime);color:var(--navy)}
+.rr i.idle{background:none;color:#5b2a1c;box-shadow:inset 0 0 0 1.5px rgba(11,19,38,.3);color:var(--navy)}
+.rr i.fd{background:var(--plat);color:var(--navy)}
+@media(max-width:820px){.ro{grid-template-columns:1fr}.rota{--lw:0px}.rr{grid-template-columns:1fr;padding:10px 0 12px;gap:6px}.hrs{font-size:13px}}
+</style>
+<section class="band" id="roster"><div class="wrap">
+  <h2>Who’s on shift in your money?</h2>
+  <p class="lead" style="margin-top:16px">Tap what you own. This is the roster it’s working.</p>
+  <div class="ro">
+    <div><div id="own" role="group" aria-label="What you own"></div><p id="cover" aria-live="polite"></p><p id="cover2"></p></div>
+    <div class="rota"><div class="hrs" aria-hidden="true"><span>6 am</span><span>10 am</span><span>2 pm</span><span>6 pm</span><span>10 pm</span><span>2 am</span></div><div id="rows"></div></div>
+  </div>
+  <p class="fine">Hours are when each market’s main session trades, in Indian time. They say nothing about returns. US hours are for winter and start an hour earlier from March.</p>
+</div></section>
+
+<!-- ================= Open positions ================= -->
+<style>
+#jobs{background:var(--navy);color:#fff}
+.jl{margin-top:clamp(40px,5vw,72px);border-top:1px solid rgba(197,206,221,.5)}
+.jb{display:grid;grid-template-columns:minmax(0,4.4fr) minmax(0,3.2fr) minmax(0,2.4fr);gap:8px 40px;padding:clamp(22px,2.4vw,34px) 0;border-bottom:1px solid rgba(197,206,221,.28);align-items:baseline}
+.jb h3{font-size:clamp(28px,3.4vw,50px);letter-spacing:-.032em;line-height:1.04}
+.jb p{font-size:17px;line-height:1.42}
+.jb p:last-child{color:var(--plat)}
+.jb b{font-weight:600;color:#fff;display:block}
+#jobs .fine{color:#aab6cc}
+@media(max-width:820px){.jb{grid-template-columns:1fr}}
+</style>
+<section class="band" id="jobs"><div class="wrap">
+  <h2>Openings for idle money</h2>
+  <div class="jl">
+    <div class="jb"><h3>US stocks and ETFs</h3><p>Own the companies behind your phone, your search and your weekend.</p><p><b>8 pm to 2:30 am</b>Needs a demat.</p></div>
+    <div class="jb"><h3>PMS</h3><p>A manager runs a portfolio of stocks held in your name. You talk to them first.</p><p><b>Market hours</b>₹50 lakh to start.</p></div>
+    <div class="jb"><h3>Stock baskets</h3><p>One idea, many companies, bought together and kept in balance for you.</p><p><b>Market hours</b>Comes after launch.</p></div>
+    <div class="jb"><h3>Startups and private funds</h3><p>Early companies, private credit and pre-IPO shares, with the papers attached.</p><p><b>Years, not hours</b>Mostly for accredited investors.</p></div>
+  </div>
+  <p class="fine">SEBI minimums as of December 2026. Private market products are offered privately, to eligible investors.</p>
+</div></section>
+
+<div data-part="trust"></div>
+<div data-part="questions"></div>
+<div data-part="join" data-title="Give your money a job."></div>
+</main>
+<div data-part="sheet"></div>
+<div data-part="footer"></div>
+
+<script src="../base.js"></script>
+<script>
+{
+join({ question: 'Which of your money is asleep?', answers: ['Savings account','Fixed deposits','Old mutual funds','A demat I forgot','Not sure'], said: (a) => a === 'Not sure' ? 'We’ll help you find out what’s asleep.' : `First stop: ${a[0].toLowerCase() + a.slice(1)}.` });
+
+/* ================= The tower: 18 floors, drawn with a straight-line projection on one canvas ================= */
+const cv = $('#city'), cx = cv.getContext('2d'), back = document.createElement('canvas'), bx = back.getContext('2d');
+const BAYS = 6, DEEP = 5, FLOORS = 18, YOU = 12, hw = BAYS / 2, hd = DEEP / 2;
+// floors, who works there, when. Bottom to top.
+const TEAM = [[1,3,'save','Savings account','Never came in'],[4,7,'india','Mutual funds, stocks, PMS','9:15 am to 3:30 pm'],[8,11,'us','US stocks','8 pm to 2:30 am'],[12,12,'you','You',''],[13,17,'priv','Startups, private funds','No closing time']];
+const team = []; TEAM.forEach(([a, b, k]) => { for (let f = a; f <= b; f++) team[f] = k; });
+const R = rand(7), room = []; for (let f = 0; f < FLOORS; f++) for (let c = 0; c < BAYS + DEEP; c++) room.push({ f, c, r: R(), tone: R(), who: R(), blind: R(), ph: R() * 6 });
+const TOWN = [[-15,-9,5,5,9],[-9,-14,6,5,13],[-1,-17,5,5,8],[6,-13,5,6,11],[13,-11,5,5,15],[20,-15,6,6,9],[-21,-15,6,6,14],[-24,-4,5,6,7],[-14,1,5,5,5],[12,-1,5,5,6],[19,-4,5,5,10],[26,-9,6,6,13],[-8,9,5,4,3],[4,11,6,4,2.4],[14,9,5,5,4],[-19,9,6,5,4],[30,2,6,6,7],[-31,-11,6,6,10]];
+TOWN.sort((a, b) => (a[1] * .85 + a[0] * .5) - (b[1] * .85 + b[0] * .5));
+
+const hex = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), mc = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), css = (c, a = 1) => `rgba(${c.map(Math.round).join(',')},${a})`;
+// hour, sky top, sky middle, horizon, daylight
+const SKY = [[6.67,'#0c1530','#24407f','#8fa9d9',.1],[7.8,'#6d90cf','#b9cbe8','#f0e9dc',.75],[9.25,'#9fbbe6','#d3dff0','#f5f4f1',1],[15.5,'#93aedb','#c9d6ea','#eef0f4',.96],[18.3,'#1b3a7a','#5c7fc0','#d9d3cf',.34],[19.6,'#0d1836','#1b3a7a','#4d6db0',.04],[20,'#0b1326','#19336c','#3d5da0',0],[23,'#080f20','#12244c','#264580',0],[25.5,'#060b19','#0d1a38','#1a3160',0],[29,'#080f20','#12244c','#264580',0],[30.67,'#0c1530','#24407f','#8fa9d9',.1]].map(k => [k[0], hex(k[1]), hex(k[2]), hex(k[3]), k[4]]);
+const sky = (h) => { let i = 0; while (i < SKY.length - 2 && SKY[i + 1][0] < h) i++; const a = SKY[i], b = SKY[i + 1], t = cl((h - a[0]) / (b[0] - a[0])); return [mc(a[1], b[1], t), mc(a[2], b[2], t), mc(a[3], b[3], t), mix(a[4], b[4], t)]; };
+const AT = [6.667, 9.25, 15.5, 20, 23, 25.5, 30.667, 30.667];
+// where the camera looks: [tower x, focus y (0 to 1 of the screen), floor in focus, pixels per floor (share of height), turn]
+const WIDE = [[.74,.52,11.6,.092,-.62],[.69,.54,5.6,.084,-.5],[.69,.5,4.2,.082,-.7],[.69,.54,9.6,.084,-.42],[.69,.5,14.4,.08,-.74],[.69,.6,8,.043,-.58],[.47,1.06,8,.036,-.5],[.47,1.1,8,.036,-.42]];
+const TALL = [[.56,.86,11.6,.05,-.62],[.36,.74,5.6,.05,-.5],[.36,.72,4,.05,-.7],[.36,.74,9.4,.05,-.42],[.36,.76,14.8,.048,-.74],[.5,.73,8.6,.0245,-.58],[.5,1.3,9,.0245,-.5],[.5,1.4,9,.0245,-.42]];
+const MOVE = .65; // screens of scroll each move takes
+let S, cam, ink = '';
+const PHI = .24, sp = Math.sin(PHI), cp = Math.cos(PHI);
+const view = (c) => { const co = Math.cos(c.yaw), si = Math.sin(c.yaw); return { co, si, at: (x, y, z) => [c.x + (x * co + z * si) * c.s, c.y - ((y - c.f) * cp - (-x * si + z * co) * sp) * c.s] }; };
+let dpr = 1;
+function plane(g, c, v, x, y, z, side){ const p = v.at(x, y, z), s = c.s * dpr; if (side) g.setTransform(-v.si * s, -v.co * sp * s, 0, -cp * s, p[0] * dpr, p[1] * dpr); else g.setTransform(v.co * s, -v.si * sp * s, 0, -cp * s, p[0] * dpr, p[1] * dpr); }
+function box(g, c, v, x, y, z, w, d, h, front, sideC, top){ // centre x,z; base y
+  plane(g, c, v, x - w / 2, y, z + d / 2); g.fillStyle = front; g.fillRect(0, 0, w, h);
+  plane(g, c, v, x + w / 2, y, z + d / 2, true); g.fillStyle = sideC; g.fillRect(0, 0, d, h);
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = top; g.beginPath(); [[-1, 1], [1, 1], [1, -1], [-1, -1]].forEach(([a, b], i) => { const p = v.at(x + a * w / 2, y + h, z + b * d / 2); i ? g.lineTo(...p) : g.moveTo(...p); }); g.fill();
+}
+const NIGHT = { f: hex('#1a2a55'), s: hex('#101c3c'), t: hex('#263b70') }, DAY = { f: hex('#f3f4f6'), s: hex('#b7c4da'), t: hex('#dfe5ee') };
+function town(c, v, k, day){ // the city behind and in front, redrawn only when the camera or the light moves
+  const key = [c.x, c.y, c.f, c.s, c.yaw].map(n => n.toFixed(2)).join() + day.toFixed(2) + k[0][0].toFixed(0) + S.W + S.H; if (key === town.key) return; town.key = key;
+  bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, back.width, back.height); bx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const g = bx.createLinearGradient(0, 0, 0, S.H); g.addColorStop(0, css(k[0])); g.addColorStop(.5, css(k[1])); g.addColorStop(1, css(k[2])); bx.fillStyle = g; bx.fillRect(0, 0, S.W, S.H);
+  const gy = v.at(0, 0, 0)[1]; if (gy < S.H * 1.6) { const far = v.at(0, 0, -26)[1]; const gg = bx.createLinearGradient(0, far, 0, S.H); gg.addColorStop(0, css(mc(k[2], k[1], .3))); gg.addColorStop(1, css(mc(k[0], mc(hex('#0b1326'), hex('#cfd8e6'), day), .72))); bx.fillStyle = gg; bx.fillRect(0, far, S.W, S.H - far); }
+  TOWN.forEach((t, n) => { const [x, z, w, d, h] = t, near = z > 4, haze = z > 4 ? 0 : cl(.42 + (-z) / 30), base = mc(k[1], k[2], .5), fr = mc(mc(NIGHT.f, DAY.f, day), base, haze), si = mc(mc(NIGHT.s, DAY.s, day), base, haze);
+    const p = v.at(x, h, z), q = v.at(x, 0, z); if (p[0] < -w * c.s * 1.5 || p[0] > S.W + w * c.s * 1.5 || p[1] > S.H + 20 || q[1] < -20) return;
+    box(bx, c, v, x, 0, z, w, d, h, css(fr), css(si), css(mc(fr, [255, 255, 255], .08)));
+    const wr = rand(n + 3), on = css(mc(hex('#dbe4f4'), base, haze * .7), .8), offc = css(mc(si, hex('#0b1326'), day * .3 + .16), .75);
+    for (const sd of [false, true]) { plane(bx, c, v, sd ? x + w / 2 : x - w / 2, 0, z + d / 2, sd); const cols = Math.floor((sd ? d : w) / .85), rowsN = Math.floor(h / .95); for (const lit of [0, 1]) { bx.fillStyle = lit ? on : offc; const wr2 = rand(n * 9 + (sd ? 5 : 1)); for (let r = 0; r < rowsN; r++) for (let i = 0; i < cols; i++) { const u = wr2(), yes = u < .17 * (1 - day); if (yes === !!lit) bx.fillRect(.2 + i * .85, .28 + r * .95, .48, .52); } } }
+  });
+}
+function person(g, kind, t){ // a silhouette in a lit window; the window is 1 by 1, y up
+  g.fillStyle = 'rgba(11,19,38,.88)';
+  if (kind > .2 && kind < .4) { g.save(); g.translate(1, 0); g.scale(-1, 1); person(g, .1, t); g.restore(); return; }
+  if (kind < .2) { g.fillRect(.18, .16, .64, .05); g.fillRect(.5, .21, .03, .08); g.fillRect(.42, .29, .2, .17); g.beginPath(); g.arc(.3, .47 + Math.sin(t) * .006, .07, 0, 7); g.fill(); g.beginPath(); g.moveTo(.18, .16); g.lineTo(.2, .36); g.quadraticCurveTo(.3, .44, .4, .36); g.lineTo(.42, .16); g.fill(); }
+  else if (kind < .5) { g.beginPath(); g.arc(.56, .62, .07, 0, 7); g.fill(); g.beginPath(); g.moveTo(.45, .12); g.lineTo(.44, .46); g.quadraticCurveTo(.56, .58, .68, .46); g.lineTo(.67, .12); g.fill(); }
+  else if (kind < .57) { for (const x of [.32, .66]) { g.beginPath(); g.arc(x, .5, .065, 0, 7); g.fill(); g.beginPath(); g.moveTo(x - .1, .12); g.lineTo(x - .1, .36); g.quadraticCurveTo(x, .47, x + .1, .36); g.lineTo(x + .1, .12); g.fill(); } g.fillRect(.12, .12, .76, .1); }
+}
+function lights(h){ const on = (a, b) => cl((h - a) / .35) * cl((b - h) / .35 + (b > 90 ? 9 : 0)); return { save: cl((h - 24.2) / .8) * cl((30.2 - h) / .4), india: Math.max(on(9.02, 15.42), .28 * cl((h - 24) / 1) * cl((30.2 - h) / .4)), us: on(19.7, 26.5), priv: cl((h - 21.6) / .9) * cl((30.2 - h) / .4) }; }
+function tower(c, v, k, day, h, T){
+  const g = cx, fr = mc(NIGHT.f, DAY.f, day), si = mc(NIGHT.s, DAY.s, day), tp = mc(NIGHT.t, DAY.t, day), L = lights(h), top = FLOORS + .5, big = c.s > 26;
+  // ground glow, body, roof
+  box(g, c, v, 0, -.6, 0, BAYS + .9, DEEP + .9, .6, css(mc(fr, [255,255,255], .06)), css(si), css(mc(tp, [255,255,255], .05)));
+  box(g, c, v, 0, 0, 0, BAYS, DEEP, top, css(fr), css(si), css(tp));
+  box(g, c, v, -.6, top, -.6, 2.6, 2.2, 1, css(mc(fr, si, .3)), css(si), css(tp));
+  // light falls from the left: a slow gradient down each face
+  plane(g, c, v, -hw, 0, hd); let gr = g.createLinearGradient(0, 0, 0, top); gr.addColorStop(0, `rgba(11,19,38,${mix(.3, .1, day)})`); gr.addColorStop(1, 'rgba(255,255,255,.05)'); g.fillStyle = gr; g.fillRect(0, 0, BAYS, top);
+  const sat = [];
+  for (const sd of [false, true]) {
+    plane(g, c, v, sd ? hw : -hw, 0, hd, sd); const n = sd ? DEEP : BAYS;
+    g.fillStyle = css(mc(fr, day > .5 ? hex('#9fb0cc') : hex('#0b1326'), sd ? .5 : .32), .55); for (let f = 1; f <= FLOORS; f++) g.fillRect(0, f - .035, n, .07);
+    g.fillStyle = css(mc(fr, [255,255,255], .3), .35); g.fillRect(sd ? 0 : n - .05, 0, .05, top);
+  }
+  for (const r of room) {
+    const sd = r.c >= BAYS, u = sd ? r.c - BAYS : r.c, y = r.f; if (!r.f) continue;
+    const p = v.at(sd ? hw : -hw + u + .5, y + .5, sd ? hd - u - .5 : hd); if (p[1] < -c.s * 1.5 || p[1] > S.H + c.s * 1.5 || p[0] < -c.s * 2 || p[0] > S.W + c.s * 2) continue;
+    plane(g, c, v, sd ? hw : -hw + u, y, sd ? hd - u : hd, sd);
+    const mine = team[r.f] === 'you', me = mine && r.c === 3; let on = mine ? (me ? cl((24.4 - h) / .5) * (1 - day * .9) + cl((h - 30.3) / .3) : 0) : cl((L[team[r.f]] * 1.5 - r.r * .5) / .4) * (r.tone > .955 ? .2 : 1);
+    const gl = mc(hex('#0e1833'), hex('#48618f'), day); g.fillStyle = css(mc(gl, si, sd ? .25 : .05)); g.fillRect(.13, .17, .74, .66);
+    if (day > .2 && on < .9) { g.fillStyle = `rgba(255,255,255,${.16 * day})`; g.beginPath(); g.moveTo(.13, .5); g.lineTo(.45, .83); g.lineTo(.7, .83); g.lineTo(.13, .28); g.fill(); }
+    if (on > .02) {
+      const col = me ? hex('#ffffff') : r.tone < .16 ? hex('#eefca8') : r.tone < .8 ? hex('#ccff00') : hex('#b4e300'); g.globalAlpha = on; g.fillStyle = css(sd ? mc(col, hex('#5b7a10'), .16) : col); g.fillRect(.13, .17, .74, .66);
+      if (big) { g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(.13, .76, .74, .07); g.save(); g.beginPath(); g.rect(.13, .17, .74, .66); g.clip(); g.translate(0, .06); person(g, me ? .1 : r.who, T * 1.3 + r.ph); g.restore(); if (r.blind > .8 && !me) { g.fillStyle = 'rgba(11,19,38,.3)'; for (let i = 0; i < 5; i++) g.fillRect(.13, .8 - i * .055, .74, .026); } }
+      g.globalAlpha = 1; if (day < .6) sat.push([p, on, me]);
+    }
+    if (big) { g.fillStyle = css(sd ? si : fr); g.fillRect(.485, .17, .03, .66); }
+  }
+  // light spilling into the night
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = 'lighter';
+  for (const [p, on, me] of sat) { const q = c.s * (me ? 2.6 : 1.25); g.globalAlpha = on * (1 - day) * (me ? .5 : .16); g.drawImage(me ? HALO.w : HALO.l, p[0] - q, p[1] - q, q * 2, q * 2); }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  // the sign on the roof
+  plane(g, c, v, -hw + .3, top, hd - .3); const sa = mix(1, .9, day); g.strokeStyle = css(mc(si, [255,255,255], .1)); g.lineWidth = .06; g.beginPath(); for (let i = 0; i < 6; i++) { g.moveTo(.3 + i, 0); g.lineTo(.3 + i, .7); } g.stroke();
+  g.save(); g.scale(1, -1); g.fillStyle = css(day > .5 ? hex('#0b1326') : hex('#f5f4f1'), sa); g.font = "800 1.08px Archivo,'Instrument Sans',sans-serif"; try { g.fontStretch = 'expanded'; } catch {} const tw = g.measureText('BILLIONS').width; g.translate(0, -.62); g.scale(5.4 / tw, 5.4 / tw * 1.05); g.fillText('BILLIONS', 0, 0); g.restore();
+}
+const HALO = {}; for (const [k, c] of [['l', '204,255,0'], ['w', '255,255,255']]) { const o = HALO[k] = document.createElement('canvas'); o.width = o.height = 64; const q = o.getContext('2d'), g = q.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, `rgba(${c},.9)`); g.addColorStop(.35, `rgba(${c},.3)`); g.addColorStop(1, `rgba(${c},0)`); q.fillStyle = g; q.fillRect(0, 0, 64, 64); }
+
+const lbs = TEAM.map(([a, b, k, t, s]) => { const e = document.createElement('div'); e.className = 'lb'; e.innerHTML = `${t}${s ? `<span>${s}</span>` : ''}`; $('#labels').append(e); return { e, f: (a + b + 1) / 2, k }; });
+const SHOWN = [['you'], ['india'], ['india', 'save'], ['us'], ['priv', 'you'], [], [], []];
+const show = phone($('#phwrap'), ['inbox', 'managed']), clock = $('#clock');
+S = pinned({
+  len: [.8, 1.55, 1.55, 1.55, 1.55, 1.75, 1.5, 1.45],
+  measure(S){ dpr = Math.min(2, devicePixelRatio || 1); cv.width = back.width = S.W * dpr; cv.height = back.height = S.H * dpr; town.key = ''; lbs.forEach(l => { l.w = l.e.offsetWidth; l.h = l.e.offsetHeight; }); $('#phwrap').style.setProperty('--ps', S.wide ? cl(S.H * .8 / 660, .6, 1.12) : cl(Math.min(S.W * .74 / 320, (S.V - 300) / 560), .6, 1)); },
+  beat(b){ show(b === 7 ? 1 : 0); lbs.forEach(l => l.e.classList.toggle('on', SHOWN[b].includes(l.k))); },
+  frame(b, d, t, T, S){
+    const e = RM.matches ? 1 : ez(cl(d / MOVE)), a = Math.max(0, b - 1), K = S.wide ? WIDE : TALL, m = K[a].map((v, i) => mix(v, K[b][i], e)), h = mix(AT[a], AT[b], e);
+    const c = cam = { x: m[0] * S.W, y: m[1] * S.V, f: m[2], s: m[3] * (S.wide ? S.V : S.V), yaw: m[4] + Math.sin(T * .16) * .012 }, v = view(c), k = sky(h), day = k[3];
+    town(c, v, k, day); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(back, 0, 0); tower(c, v, k, day, h, T);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (S.wide) { const x1 = S.W * .56, g = cx.createLinearGradient(0, 0, x1, 0), z = mix(1, 0, cl((b - 5) + (b > 5 ? e : 0))), q = mc(k[0], k[1], .5); if (z > 0) { g.addColorStop(0, css(q, .9 * z)); g.addColorStop(.6, css(q, .72 * z)); g.addColorStop(1, css(q, 0)); cx.fillStyle = g; cx.fillRect(0, 0, x1, S.H); } }
+    else { const y0 = S.V * (b === 0 ? .56 : .4), y1 = y0 + S.V * .12, g = cx.createLinearGradient(0, 0, 0, y1), base = mc(k[0], k[1], .55); g.addColorStop(0, css(k[0])); g.addColorStop(y0 / y1, css(base)); g.addColorStop(1, css(base, 0)); cx.fillStyle = g; cx.fillRect(0, 0, S.W, y1); }
+    lbs.forEach(l => { const p = l.k === 'you' ? v.at(-hw + 3.9, l.f, hd) : v.at(hw, l.f, -hd); l.e.style.transform = `translate(${Math.min(p[0] + 15, S.W - l.w - 10)}px,${p[1] - l.h / 2}px)`; });
+    $('#stage').classList.toggle('day', day > .55);
+    const mn = Math.round(h * 60 / 5) * 5 % 1440, H12 = Math.floor(mn / 60) % 12 || 12, tx = `${H12}:${String(mn % 60).padStart(2, '0')}<small>${mn >= 720 ? 'pm' : 'am'}</small>`; if (tx !== ink) clock.innerHTML = ink = tx;
+    const up = b < 6 ? 0 : b === 6 ? (RM.matches ? 1 : ez(cl((d - .1) / .6))) : 1; $('#phwrap').style.translate = `0 ${(1 - up) * 140}vh`;
+  }
+});
+
+/* ================= Roster ================= */
+const D = 24, from = (h) => ((h - 6 + 24) % 24) / D * 100; // the day starts at 6 am
+const OWN = [['Savings account', 'idle'], ['Fixed deposits', 'fd'], ['Mutual funds', 'in'], ['Indian stocks', 'in'], ['Stock baskets', 'in'], ['PMS', 'in'], ['US stocks', 'us'], ['Startups', 'all'], ['Private funds', 'all']], mine = new Set([0, 2, 3]);
+const BAR = { idle: [6, 30, 'Asleep. Earning a little interest.'], fd: [6, 30, 'One fixed rate, day and night'], in: [9.25, 15.5, '9:15 to 3:30'], us: [20, 26.5, '8 to 2:30'], all: [6, 30, 'No closing time. Money stays in for years.'] };
+$('#own').innerHTML = OWN.map(([n], i) => `<button type="button" id="own-${i}" aria-pressed="${mine.has(i)}">${n}</button>`).join('');
+function roster(){
+  const box = $('#rows'); $$('.rr', box).forEach(r => { if (!mine.has(+r.dataset.i)) r.remove(); });
+  OWN.forEach(([n, k], i) => { if (!mine.has(i) || $(`[data-i="${i}"]`, box)) return; const [a, b, t] = BAR[k], r = document.createElement('div'); r.className = 'rr'; r.dataset.i = i; r.innerHTML = `<span>${n}</span><div><i class="${k}" style="left:${from(a)}%;width:${(b - a) / D * 100}%">${t}</i></div>`; const next = $$('.rr', box).find(q => +q.dataset.i > i); box.insertBefore(r, next || null); });
+  const has = (k) => OWN.some(([, q], i) => q === k && mine.has(i)), IN = has('in'), US = has('us'), idle = mine.has(0);
+  $('#cover').textContent = !mine.size ? 'Nothing on the roster yet.' : IN && US ? 'A market is open for you 12 hours 45 minutes a day.' : IN ? 'A market is open for you 6 hours 15 minutes a day.' : US ? 'A market is open for you 6 hours 30 minutes a night.' : has('all') ? 'Your money is in for the long shift.' : 'Nobody’s on shift.';
+  $('#cover2').textContent = !mine.size ? 'Tap a few things you own.' : IN && !US ? 'All of it in India. US stocks would add the evening shift.' : idle ? 'And your savings are still asleep. Keep what you need close, and ask what the rest could do.' : has('all') ? 'Some of it isn’t watching the clock at all.' : 'Billions keeps every one of them on one screen.';
+}
+$('#own').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.id.slice(4); mine.has(i) ? mine.delete(i) : mine.add(i); b.setAttribute('aria-pressed', mine.has(i)); roster(); });
+roster();
+}
+</script>
+</body>
+</html>
